@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国近现代史纲要复习资料（2023年版）</title>
+<meta name="description" content="依据《中国近现代史纲要（2023年版）》编写的复习资料，覆盖导言和十章，含10组37道课后习题详解。">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="progress"><div id="progressBar"></div></div>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="打开目录">目录</button>
+<aside class="sidebar" id="sidebar">
+  <button class="sidebar-close" id="sidebarClose" type="button" aria-label="关闭目录">×</button>
+  <div class="brand">
+    <span class="brand-kicker">中国近现代史纲要 · 2023年版</span>
+    <a class="brand-title" href="#top">复习资料</a>
+    <p class="brand-sub">导言与十章知识梳理 · 课后习题37题全解</p>
+  </div>
+  <div class="search-box">
+    <input id="searchInput" type="search" autocomplete="off" placeholder="搜索考点、事件、习题...">
+    <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">×</button>
+  </div>
+  <nav class="toc" id="toc" aria-label="目录">
+{{TOC}}
+  </nav>
+  <div class="sidebar-note">资料依据教材正文与“学习思考”栏目整理。考试范围以任课教师要求为准。</div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<main class="main" id="top">
+  <header class="hero">
+    <p class="eyebrow">高校思想政治理论课复习用书</p>
+    <h1 class="hero-title">中国近现代史纲要<br>复习资料</h1>
+    <p class="hero-sub">依据《中国近现代史纲要（2023年版）》教材编写</p>
+    <div class="hero-meta">
+      <span>导言 + 十章</span>
+      <span>10组37道课后习题</span>
+      <span>大事年表 · 专题论述 · 易错速记</span>
+    </div>
+  </header>
+  <div class="toolbar" id="toolbar">
+    <span class="toolbar-label">课后习题答案</span>
+    <button id="expandAll" type="button">展开全部</button>
+    <button id="collapseAll" type="button">折叠全部</button>
+    <span class="toolbar-hint">点击每题下方“参考答案与解析”可逐题展开或收起</span>
+  </div>
+  <article class="content" id="content">
+{{BODY}}
+  </article>
+  <footer class="footer">
+    <p>依据马克思主义理论研究和建设工程重点教材《中国近现代史纲要（2023年版）》编写。</p>
+    <p>复习资料供学习参考，历史结论和表述以教材及党和国家重要文献为准。</p>
+  </footer>
+</main>
+<div class="search-panel" id="searchPanel" hidden></div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部">↑</button>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

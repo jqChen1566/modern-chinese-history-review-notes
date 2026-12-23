@@ -1,0 +1,21 @@
+# 教材原文与原始提取底稿（不上传）
+work/source/
+work/extract_source.py
+work/extract_questions.py
+
+# 构建中间产物
+work/master.md
+work/master_body.md
+work/draft_custom.docx
+work/docx_pre_word.docx
+work/docx_preview.pdf
+work/html_stats.json
+work/verify_outputs.txt
+__pycache__/
+*.pyc
+
+# LaTeX 辅助文件与日志
+*.log
+*.aux
+*.toc
+*.out
