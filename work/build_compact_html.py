@@ -1,4 +1,5 @@
 from pathlib import Path
+import base64
 import html
 import json
 
@@ -30,6 +31,31 @@ for level in range(1, 5):
 for table in soup.find_all("table"):
     wrap = soup.new_tag("div", attrs={"class": "table-wrap"})
     table.wrap(wrap)
+
+figure_count = 0
+for img in list(soup.find_all("img")):
+    src = img.get("src", "")
+    if not src.startswith("figures/"):
+        continue
+    image_path = (ROOT / src).resolve()
+    assert image_path.exists(), image_path
+    alt = img.get("alt", "")
+    img["src"] = "data:image/png;base64," + base64.b64encode(image_path.read_bytes()).decode("ascii")
+    img["loading"] = "lazy"
+    figure = soup.new_tag("figure", attrs={"class": "tikz-figure"})
+    caption = soup.new_tag("figcaption")
+    caption.string = alt
+    parent_p = img.find_parent("p")
+    img.extract()
+    figure.append(img)
+    figure.append(caption)
+    if parent_p is not None and not parent_p.get_text(strip=True):
+        parent_p.replace_with(figure)
+    else:
+        img.insert_before(figure)
+    figure_count += 1
+
+assert figure_count == 24, f"expected 24 figures, got {figure_count}"
 
 headings = [el for el in soup.find_all(["h1", "h2"]) if el.get("id")]
 groups = []
@@ -69,6 +95,7 @@ stats = {
     "h2": len(soup.find_all("h2")),
     "h3": len(soup.find_all("h3")),
     "tables": len(soup.find_all("table")),
+    "figures": figure_count,
     "toc_groups": len(groups),
     "toc_sections": sum(len(g["sections"]) for g in groups),
     "bytes": OUT.stat().st_size,

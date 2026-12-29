@@ -15,10 +15,10 @@ try:
     driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {"width": 1366, "height": 900, "deviceScaleFactor": 1, "mobile": False})
     driver.get(url)
     counts = driver.execute_script(
-        "return {h1: document.querySelectorAll('.content h1').length, h2: document.querySelectorAll('.content h2').length, tables: document.querySelectorAll('.table-wrap').length, groups: document.querySelectorAll('.toc-group').length};"
+        "return {h1: document.querySelectorAll('.content h1').length, h2: document.querySelectorAll('.content h2').length, tables: document.querySelectorAll('.table-wrap').length, figures: document.querySelectorAll('figure.tikz-figure').length, groups: document.querySelectorAll('.toc-group').length};"
     )
     print("desktop_counts", counts)
-    assert counts == {"h1": 7, "h2": 41, "tables": 2, "groups": 7}
+    assert counts == {"h1": 7, "h2": 41, "tables": 2, "figures": 24, "groups": 7}
 
     driver.execute_script(
         "const i=document.getElementById('searchInput'); i.value='粤港澳'; i.dispatchEvent(new Event('input',{bubbles:true}));"

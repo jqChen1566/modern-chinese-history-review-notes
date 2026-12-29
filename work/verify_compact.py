@@ -75,6 +75,7 @@ point_matches = re.findall(r"^## 考点(\d{2}) (.+)$", md, re.M)
 check("MD 考点数量", len(point_matches) == 38, len(point_matches))
 check("MD 38个考点顺序和标题", all(int(num) == i + 1 and norm(title) == norm(EXPECTED[i]) for i, (num, title) in enumerate(point_matches)), "ok")
 check("MD 知识点总数", len(re.findall(r"\*\*K\d{2}-\d+ ", md)) == 164, len(re.findall(r"\*\*K\d{2}-\d+ ", md)))
+check("MD 图数", md.count("](figures/png/") == 24, md.count("](figures/png/"))
 check("MD 速记数量", md.count("**速记**") == 38, md.count("**速记**"))
 check("MD 常见设问数量", md.count("**常见设问**") == 38, md.count("**常见设问**"))
 
@@ -101,11 +102,13 @@ soup = BeautifulSoup(files["html"].read_text(encoding="utf-8"), "html.parser")
 check("HTML H1", len(soup.select(".content h1")) == 7, len(soup.select(".content h1")))
 check("HTML H2", len(soup.select(".content h2")) == 41, len(soup.select(".content h2")))
 check("HTML 表格", len(soup.select(".table-wrap table")) == 2, len(soup.select(".table-wrap table")))
+check("HTML 图数", len(soup.select("figure.tikz-figure")) == 24, len(soup.select("figure.tikz-figure")))
 check("HTML 38考点", len([h for h in soup.select(".content h2") if h.get_text(strip=True).startswith("考点")]) == 38, "ok")
 ids = {el["id"] for el in soup.select("[id]")}
 bad_links = [a["href"] for a in soup.select('a[href^="#"]') if a["href"][1:] not in ids]
 check("HTML 内部锚点", not bad_links, bad_links[:3])
-check("HTML 无外部资源", not soup.select("script[src], link[href], img[src]"), "inline")
+bad_images = [img.get("src", "") for img in soup.select("img") if not img.get("src", "").startswith("data:image/")]
+check("HTML 无外部资源", not soup.select("script[src], link[href]") and not bad_images, f"bad_images={len(bad_images)}")
 
 # DOCX
 doc = Document(files["docx"])
@@ -113,6 +116,7 @@ styles = [p.style.name for p in doc.paragraphs]
 check("DOCX H1", styles.count("Heading 1") == 7, styles.count("Heading 1"))
 check("DOCX H2", styles.count("Heading 2") == 41, styles.count("Heading 2"))
 check("DOCX 表格", len(doc.tables) == 2, len(doc.tables))
+check("DOCX 图数", len(doc.inline_shapes) == 24, len(doc.inline_shapes))
 with zipfile.ZipFile(files["docx"]) as z:
     xml = z.read("word/document.xml").decode("utf-8")
 check("DOCX 目录", xml.count('w:val="TOC1"') == 7 and "TOC2" not in xml, f"TOC1={xml.count('w:val=\"TOC1\"')}")
@@ -122,19 +126,20 @@ check("DOCX 目录标题", "目" in xml and "录" in xml, "ok")
 tex = files["tex"].read_text(encoding="utf-8")
 check("TeX section", len(re.findall(r"\\section\{", tex)) == 7, len(re.findall(r"\\section\{", tex)))
 check("TeX subsection", len(re.findall(r"\\subsection\{", tex)) == 41, len(re.findall(r"\\subsection\{", tex)))
+check("TeX 图数", tex.count("\\begin{figure}[H]") == 24, tex.count("\\begin{figure}[H]"))
 log = (ROOT / "latex" / "compact.log").read_text(encoding="utf-8", errors="replace")
 check("TeX 无 Warning", len(re.findall(r"(?m)^.*Warning.*$", log)) == 0, len(re.findall(r"(?m)^.*Warning.*$", log)))
 check("TeX 无 Overfull", log.count("Overfull") == 0, log.count("Overfull"))
 check("TeX 无缺字", log.count("Missing character") == 0, log.count("Missing character"))
 
 pdf = fitz.open(files["pdf"])
-check("PDF 页数", pdf.page_count == 33, pdf.page_count)
+check("PDF 页数", pdf.page_count == 42, pdf.page_count)
 check("PDF 书签数", len(pdf.get_toc()) == 48, len(pdf.get_toc()))
 text = "".join(page.get_text() for page in pdf)
 check("PDF 关键内容", all(x in text for x in ["粤港澳大湾区", "十个坚持", "遵义会议", "新民主主义社会"]), "ok")
 pdf.close()
 docx_pdf = fitz.open(ROOT / "work" / "compact_docx_preview.pdf")
-check("Word PDF 页数", docx_pdf.page_count == 35, docx_pdf.page_count)
+check("Word PDF 页数", docx_pdf.page_count == 42, docx_pdf.page_count)
 docx_pdf.close()
 
 for name, ok, detail in checks:
