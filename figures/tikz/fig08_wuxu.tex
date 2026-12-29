@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.5) {戊戌维新运动：从兴起到失败};
+  \node[bluebox, text width=2.7cm] (a) at (1.7,2.0) {1895年\\公车上书};
+  \node[purplebox, text width=2.9cm] (b) at (5.4,2.0) {维新派宣传\\著书、学会、报刊};
+  \node[goldbox, text width=2.9cm] (c) at (9.2,2.0) {与守旧派论战\\变法、民权、西学};
+  \node[redbox, text width=2.7cm] (d) at (12.9,2.0) {1898年\\百日维新};
+  \foreach \x/\y in {a/b,b/c,c/d} \draw[figarrow] (\x) -- (\y);
+  \draw[figarrow] (d.south) -- ++(0,-0.5) node[below, smalllabel] {戊戌政变\\维新失败};
+  \node[graybox, text width=4.3cm] (obj) at (3.1,-1.45) {\textbf{客观原因}\\封建守旧势力强大};
+  \node[redbox, text width=5.6cm] (sub) at (10.2,-1.45) {\textbf{主观原因}\\资产阶级维新派软弱妥协\\不敢否定封建主义\\幻想帝国主义支持\\惧怕和脱离人民群众\\依靠无实权的光绪皇帝};
+  \draw[figarrow] (obj) -- (sub);
+  \node[goldbox, text width=10.2cm] (lesson) at (7.7,-3.05) {\textbf{历史结论}：自上而下的改良道路行不通，必须用革命手段推翻帝国主义、封建主义联合统治};
+\end{tikzpicture}

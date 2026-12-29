@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[goldbox, text width=3.6cm] (a) at (2.2,1.7) {\textbf{争取民族独立、人民解放}\\反帝反封建的民主革命};
+  \node[goldbox, text width=3.6cm] (b) at (10.2,1.7) {\textbf{实现国家富强、人民幸福}\\社会主义现代化建设};
+  \draw[figarrow, line width=1.1pt] (a) -- node[above, figlabel] {扫清障碍} node[below, smalllabel] {创造必要前提} (b);
+  \node[graybox, text width=3.3cm] (c) at (2.2,-0.55) {近代中国社会主要矛盾\\帝国主义与中华民族\\封建主义与人民大众};
+  \node[bluebox, text width=3.3cm] (d) at (6.2,-0.55) {革命任务\\推翻帝国主义、封建主义};
+  \node[greenbox, text width=3.3cm] (e) at (10.2,-0.55) {现代化前提\\民族独立、人民解放};
+  \draw[figarrow] (c) -- (d);
+  \draw[figarrow] (d) -- (e);
+  \draw[figdash] (d.north) -- ++(0,0.3) -| (a.south);
+  \node[figtitle] at (6.2,3.1) {两大历史任务及其相互关系};
+  \node[smalllabel] at (6.2,-1.55) {前一个任务为后一个任务扫清障碍、创造必要前提};
+\end{tikzpicture}

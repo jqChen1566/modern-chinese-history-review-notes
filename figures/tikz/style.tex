@@ -1,0 +1,29 @@
+\definecolor{cblue}{HTML}{E4EEF8}
+\definecolor{cred}{HTML}{F8E3E1}
+\definecolor{cgold}{HTML}{FAF0D9}
+\definecolor{cgreen}{HTML}{E3F1E7}
+\definecolor{cgray}{HTML}{F0F1F3}
+\definecolor{cpurple}{HTML}{EEE8F7}
+\definecolor{ctext}{HTML}{252B33}
+\definecolor{ctitle}{HTML}{1F3A68}
+\definecolor{cline}{HTML}{8C97A6}
+\definecolor{cwhite}{HTML}{FFFFFF}
+
+\tikzset{
+  basebox/.style={draw=cline, rounded corners=2.5pt, minimum width=2.5cm, minimum height=0.65cm, inner sep=3.5pt, align=center, line width=0.65pt, font=\scriptsize\sffamily, text=ctext},
+  bluebox/.style={basebox, fill=cblue},
+  redbox/.style={basebox, fill=cred},
+  goldbox/.style={basebox, fill=cgold},
+  greenbox/.style={basebox, fill=cgreen},
+  graybox/.style={basebox, fill=cgray},
+  purplebox/.style={basebox, fill=cpurple},
+  whitepill/.style={draw=cline, rounded corners=4pt, fill=cwhite, inner sep=2.5pt, font=\tiny\sffamily, text=ctext, align=center, line width=0.6pt},
+  figtitle/.style={font=\small\sffamily\bfseries, text=ctitle, align=center},
+  figlabel/.style={font=\scriptsize\sffamily, text=ctext, align=center},
+  smalllabel/.style={font=\tiny\sffamily, text=ctext, align=center},
+  figarrow/.style={-{Stealth[length=2mm]}, line width=0.7pt, draw=cline},
+  figline/.style={line width=0.7pt, draw=cline},
+  figdash/.style={-{Stealth[length=1.8mm]}, line width=0.55pt, draw=cline, dashed},
+  figconnect/.style={line width=0.6pt, draw=cline},
+  figbrace/.style={decorate, decoration={brace, amplitude=4pt}, line width=0.65pt, draw=cline}
+}

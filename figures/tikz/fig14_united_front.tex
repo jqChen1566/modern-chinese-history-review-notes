@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.45) {抗日民族统一战线与两个战场};
+  \node[goldbox, text width=5.2cm] (front) at (3.2,1.9) {\textbf{抗日民族统一战线}\\1937年9月正式形成\\国共第二次合作};
+  \node[redbox, text width=4.0cm] (cpc) at (9.5,2.65) {\textbf{中国共产党}\\全面抗战路线\\敌后战场};
+  \node[bluebox, text width=4.0cm] (kmt) at (9.5,0.95) {\textbf{国民党}\\片面抗战路线\\正面战场};
+  \draw[figconnect] (cpc.west) -- ++(-0.5,0) |- (front.east);
+  \draw[figconnect] (kmt.west) -- ++(-0.5,0) |- (front.east);
+  \node[greenbox, text width=4.3cm] (behind) at (13.9,2.65) {敌后游击战争\\根据地建设\\人民战争};
+  \node[graybox, text width=4.3cm] (frontline) at (13.9,0.95) {淞沪、忻口、徐州、武汉会战\\台儿庄大捷\\正面抗击日军};
+  \draw[figarrow] (cpc) -- (behind);
+  \draw[figarrow] (kmt) -- (frontline);
+  \node[goldbox, text width=12.2cm] (joint) at (7.7,-1.1) {\textbf{相互配合}：两个战场协力合作，形成全民族抗战的战略局面；统一战线为全民族抗战提供政治保证};
+  \draw[figdash] (behind.south) -- ++(0,-0.3) -| (joint.north);
+  \draw[figdash] (frontline.south) -- ++(0,-0.3) -| (joint.north);
+\end{tikzpicture}

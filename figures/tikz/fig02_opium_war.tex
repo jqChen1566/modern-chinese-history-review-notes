@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[graybox, text width=2.6cm] (bg) at (0,1.55) {封建社会晚期\\政治腐败、自然经济};
+  \node[goldbox, text width=2.8cm] (war) at (4.0,1.55) {1840年鸦片战争\\1842年《南京条约》};
+  \node[redbox, text width=3.3cm] (nature) at (8.0,1.55) {半殖民地半封建社会\\主权受损、封建土地所有制仍占优势};
+  \node[bluebox, text width=3.2cm] (task) at (12.1,1.55) {两大历史任务\\民族独立、国家富强};
+  \draw[figarrow] (bg) -- (war);
+  \draw[figarrow] (war) -- (nature);
+  \draw[figarrow] (nature) -- (task);
+  \node[figlabel, above=4pt] at (4.0,2.35) {近代史开端};
+  \node[figtitle] at (6.0,3.0) {鸦片战争与近代中国社会转型};
+  \node[graybox, text width=3.2cm] (sovereign) at (1.4,-1.0) {主权破坏\\领土、关税、司法};
+  \node[graybox, text width=3.2cm] (economy) at (5.1,-1.0) {经济变动\\自然经济解体};
+  \node[graybox, text width=3.2cm] (class) at (8.8,-1.0) {阶级变动\\工人阶级、资产阶级};
+  \node[redbox, text width=3.2cm] (contra) at (12.4,-1.0) {主要矛盾\\帝国主义与中华民族};
+  \draw[figdash] (nature.south) -- ++(0,-0.35) -| (sovereign.north);
+  \draw[figdash] (nature.south) -- ++(0,-0.35) -| (economy.north);
+  \draw[figdash] (nature.south) -- ++(0,-0.35) -| (class.north);
+  \draw[figdash] (nature.south) -- ++(0,-0.35) -| (contra.north);
+\end{tikzpicture}

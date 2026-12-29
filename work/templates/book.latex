@@ -13,8 +13,11 @@
 \definecolor{mybg}{HTML}{FAF6F0}
 
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{calc}
 \usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,fit,backgrounds,calc,decorations.pathreplacing,patterns,matrix}
 \usepackage{longtable}
 \usepackage{booktabs}
 \usepackage{ragged2e}
@@ -96,6 +99,8 @@
 
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\input{../figures/tikz/style.tex}
 
 \begin{document}
 \thispagestyle{empty}

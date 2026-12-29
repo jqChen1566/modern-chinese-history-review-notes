@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.9) {中国革命新道路：农村包围城市、武装夺取政权};
+  \node[redbox, text width=3.1cm] (city) at (2.4,2.35) {\textbf{城市中心道路受挫}\\南昌起义、秋收起义\\进攻大城市失利};
+  \node[goldbox, text width=3.1cm] (turn) at (6.4,2.35) {\textbf{转向农村}\\三湾改编\\井冈山根据地};
+  \node[greenbox, text width=3.1cm] (base) at (10.4,2.35) {\textbf{工农武装割据}\\土地革命、武装斗争\\农村革命根据地};
+  \node[bluebox, text width=3.1cm] (theory) at (14.0,2.35) {\textbf{理论形成}\\《井冈山的斗争》\\《星星之火，可以燎原》};
+  \draw[figarrow] (city) -- (turn);
+  \draw[figarrow] (turn) -- (base);
+  \draw[figarrow] (base) -- (theory);
+  \node[redbox, text width=4.1cm] (land) at (3.3,0.1) {\textbf{土地革命（基本内容）}\\依靠贫雇农、联合中农\\限制富农、保护中小工商业\\消灭地主阶级};
+  \node[graybox, text width=4.1cm] (army) at (8.0,0.1) {\textbf{武装斗争（主要形式）}\\建设人民军队\\开展游击战争};
+  \node[greenbox, text width=4.1cm] (area) at (12.8,0.1) {\textbf{根据地（战略阵地）}\\建立红色政权\\积蓄革命力量};
+  \foreach \n in {land,army,area} \draw[figarrow] (base.south) -- ++(0,-0.4) -| (\n.north);
+  \node[goldbox, text width=11.2cm] (goal) at (7.7,-1.65) {\textbf{道路内涵}：把党的工作重心放在农村，以农村包围城市，最后夺取全国政权};
+  \draw[figdash] (army.south) -- ++(0,-0.3) -| (goal.north);
+\end{tikzpicture}

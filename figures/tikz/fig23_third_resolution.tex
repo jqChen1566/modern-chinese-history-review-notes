@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,4.35) {第三个历史决议与“十个坚持”};
+  \node[redbox, text width=6.4cm, minimum height=0.9cm] (res) at (7.7,3.05) {\textbf{《中共中央关于党的百年奋斗重大成就和历史经验的决议》}\\2021年11月 党的十九届六中全会};
+  \node[goldbox, text width=4.3cm] (a) at (2.5,1.55) {\textbf{两个确立}\\核心地位、指导地位};
+  \node[bluebox, text width=4.3cm] (b) at (7.7,1.55) {\textbf{百年奋斗重大成就}\\四个历史时期};
+  \node[greenbox, text width=4.3cm] (c) at (12.9,1.55) {\textbf{第二个百年奋斗目标}\\以史为鉴、开创未来};
+  \draw[figarrow] (res.south) -- ++(0,-0.2) -| (a.north);
+  \draw[figarrow] (res.south) -- (b.north);
+  \draw[figarrow] (res.south) -- ++(0,-0.2) -| (c.north);
+  \node[purplebox, text width=14.0cm, minimum height=1.55cm] (ten) at (7.7,-0.65) {\textbf{“十个坚持”历史经验}\\坚持党的领导\quad 坚持人民至上\quad 坚持理论创新\quad 坚持独立自主\quad 坚持中国道路\\坚持胸怀天下\quad 坚持开拓创新\quad 坚持敢于斗争\quad 坚持统一战线\quad 坚持自我革命};
+  \draw[figarrow] (b.south) -- (ten.north);
+\end{tikzpicture}

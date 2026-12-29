@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.75) {新民主主义革命的历史背景、特点与开端};
+  \node[graybox, text width=3.6cm] (bg1) at (2.6,2.2) {\textbf{国际背景}\\十月革命开辟新时代};
+  \node[graybox, text width=3.6cm] (bg2) at (7.0,2.2) {\textbf{国内条件}\\工人阶级壮大\\新文化运动、北洋黑暗};
+  \node[purplebox, text width=3.6cm] (bg3) at (11.4,2.2) {\textbf{思想条件}\\马克思主义传播};
+  \node[redbox, text width=5.2cm] (start) at (3.3,0.1) {\textbf{五四运动（1919）}\\工人阶级登上政治舞台\\新民主主义革命的开端};
+  \node[goldbox, text width=6.2cm] (feat) at (10.8,0.1) {\textbf{新民主主义革命特点}\\无产阶级领导；人民大众反帝反封建反官僚资本\\马克思主义指导；社会主义前途\\世界无产阶级社会主义革命一部分};
+  \draw[figarrow] (bg1.south) -- ++(0,-0.35) -| (start.north);
+  \draw[figarrow] (bg2.south) -- ++(0,-0.35) -| (start.north);
+  \draw[figarrow] (bg3.south) -- ++(0,-0.35) -| (start.north);
+  \draw[figarrow] (start) -- node[above, smalllabel] {推动} (feat);
+  \node[greenbox, text width=10.5cm] (link) at (7.7,-1.65) {\textbf{历史链条}：马克思主义传播 $\rightarrow$ 同工人运动结合 $\rightarrow$ 为中国共产党成立作思想上干部上的准备};
+  \draw[figdash] (start.south) -- ++(0,-0.35) -| (link.north);
+\end{tikzpicture}

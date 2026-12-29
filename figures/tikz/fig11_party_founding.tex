@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.6) {中国共产党成立与大革命兴起};
+  \node[bluebox, text width=2.9cm] (c1) at (1.7,2.1) {马克思主义传播\\工人阶级壮大};
+  \node[purplebox, text width=2.9cm] (c2) at (5.1,2.1) {共产党早期组织\\1920年};
+  \node[redbox, text width=2.9cm] (c3) at (8.6,2.1) {\textbf{中共一大}\\1921年7月};
+  \node[goldbox, text width=2.9cm] (c4) at (12.2,2.1) {\textbf{开天辟地大事变}\\三个深刻改变};
+  \draw[figarrow] (c1) -- (c2);
+  \draw[figarrow] (c2) -- (c3);
+  \draw[figarrow] (c3) -- (c4);
+  \node[bluebox, text width=2.9cm] (d1) at (1.7,0.0) {\textbf{中共二大}\\反帝反封建纲领};
+  \node[greenbox, text width=2.9cm] (d2) at (5.1,0.0) {\textbf{中共三大}\\决定国共合作};
+  \node[purplebox, text width=2.9cm] (d3) at (8.6,0.0) {\textbf{国民党一大}\\新三民主义、三大政策};
+  \node[redbox, text width=2.9cm] (d4) at (12.2,0.0) {\textbf{大革命高潮}\\五卅、省港罢工、北伐};
+  \draw[figarrow] (d1) -- (d2);
+  \draw[figarrow] (d2) -- (d3);
+  \draw[figarrow] (d3) -- (d4);
+  \draw[figarrow] (c3) -- ++(0,-0.4) -| (d1.north);
+  \node[graybox, text width=10.5cm] (fail) at (7.7,-1.55) {\textbf{大革命失败}：客观——反革命力量强大、国民党右派叛变；主观——党处于幼年时期、陈独秀右倾机会主义错误};
+  \draw[figdash] (d4.south) -- ++(0,-0.3) -| (fail.north);
+\end{tikzpicture}

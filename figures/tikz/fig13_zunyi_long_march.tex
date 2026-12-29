@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.6) {遵义会议与长征：从转折走向胜利};
+  \draw[figline,-{Stealth[length=2.4mm]}] (0.3,1.9) -- (15.5,1.9);
+  \foreach \x/\year/\t/\st in {
+    1.5/1934.10/长征开始/graybox,
+    4.7/1935.1/遵义会议/redbox,
+    8.0/1935.10/到达陕北/goldbox,
+    11.3/1936.10/三大主力会师/greenbox,
+    14.2/1937/迎接全民族抗战/bluebox}
+  {
+    \fill[white, draw=cline, line width=0.6pt] (\x,1.9) circle (2.8pt);
+    \node[smalllabel, above=3pt] at (\x,1.97) {\year};
+    \node[\st, text width=2.35cm, minimum height=0.9cm, below=8pt] at (\x,1.9) {\t};
+  }
+  \node[redbox, text width=4.0cm] (content) at (3.2,-0.05) {\textbf{遵义会议内容}\\解决军事和组织问题\\事实上确立毛泽东领导地位};
+  \node[goldbox, text width=4.0cm] (meaning) at (7.6,-0.05) {\textbf{历史意义}\\生死攸关的转折点\\开启独立自主解决中国革命问题新阶段};
+  \node[greenbox, text width=4.0cm] (spirit) at (12.1,-0.05) {\textbf{长征精神}\\理想信念、不怕牺牲\\实事求是、顾全大局\\依靠群众、艰苦奋斗};
+  \draw[figarrow] (content) -- (meaning);
+  \draw[figarrow] (meaning) -- (spirit);
+  \node[graybox, text width=11.4cm] (exp) at (7.7,-1.75) {\textbf{历史经验}：坚持真理、修正错误；坚持独立自主、一切从中国实际出发；坚持民主集中制、维护党的团结统一};
+\end{tikzpicture}

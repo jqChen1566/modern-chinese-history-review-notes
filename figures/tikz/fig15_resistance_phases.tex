@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.6) {抗日战争三个阶段与主要战场};
+  \draw[figline,-{Stealth[length=2.4mm]}] (0.3,1.3) -- (15.5,1.3);
+  \node[bluebox, text width=4.2cm, minimum height=1.15cm] (p1) at (2.7,2.25) {\textbf{战略防御阶段}\\1937.7—1938.10\\正面战场正规战为主};
+  \node[goldbox, text width=4.8cm, minimum height=1.15cm] (p2) at (7.7,2.25) {\textbf{战略相持阶段（最关键）}\\1938.10—1945\\敌后游击战为主};
+  \node[greenbox, text width=4.2cm, minimum height=1.15cm] (p3) at (13.0,2.25) {\textbf{战略反攻阶段}\\1945年\\夺取抗战最后胜利};
+  \draw[figarrow] (p1) -- (p2);
+  \draw[figarrow] (p2) -- (p3);
+  \node[bluebox, text width=4.0cm] (a1) at (2.7,-0.15) {淞沪、忻口、徐州、武汉会战\\台儿庄大捷};
+  \node[goldbox, text width=4.8cm] (a2) at (7.7,-0.15) {百团大战\\抗日根据地建设\\敌后战场成为重要战场};
+  \node[greenbox, text width=4.0cm] (a3) at (13.0,-0.15) {全面反攻\\日本宣布无条件投降\\9月2日签署投降书};
+  \draw[figarrow] (p1.south) -- (a1.north);
+  \draw[figarrow] (p2.south) -- (a2.north);
+  \draw[figarrow] (p3.south) -- (a3.north);
+  \node[graybox, text width=11.5cm] (key) at (7.7,-1.75) {\textbf{制胜关键}：中国共产党中流砥柱作用；全民族抗战；世界反法西斯力量支持};
+\end{tikzpicture}

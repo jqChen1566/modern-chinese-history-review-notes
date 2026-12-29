@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.6) {过渡时期总路线：“一体两翼”};
+  \node[goldbox, text width=5.0cm, minimum height=1.25cm] (main) at (7.7,1.75) {\textbf{社会主义工业化（主体）}\\“一化”\\国家独立富强的首要条件};
+  \node[bluebox, text width=3.7cm, minimum height=1.1cm] (w1) at (2.2,1.75) {\textbf{农业改造}\\互助组→初级社→高级社};
+  \node[greenbox, text width=3.7cm, minimum height=1.1cm] (w2) at (13.2,1.75) {\textbf{手工业改造}\\供销合作→生产合作};
+  \node[redbox, text width=4.6cm, minimum height=1.15cm] (w3) at (7.7,-0.15) {\textbf{资本主义工商业改造}\\和平赎买；初级国家资本主义→公私合营};
+  \draw[figarrow] (w1) -- node[above, smalllabel] {两翼} (main);
+  \draw[figarrow] (w2) -- node[above, smalllabel] {两翼} (main);
+  \draw[figarrow] (w3) -- node[right, smalllabel] {两翼} (main);
+  \node[goldbox, text width=12.2cm] (exp) at (7.7,-1.75) {\textbf{历史必然性}：工业化首要条件；资本主义经济弱小；个体经济分散落后；国际环境；国营经济与人民民主专政保证};
+\end{tikzpicture}

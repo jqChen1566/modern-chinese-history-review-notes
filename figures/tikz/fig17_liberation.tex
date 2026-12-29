@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.7) {解放战争进程与战略决战};
+  \draw[figline,-{Stealth[length=2.4mm]}] (0.3,1.75) -- (15.5,1.75);
+  \foreach \x/\year/\t/\st in {
+    1.5/1945.8--10/重庆谈判/graybox,
+    4.1/1946.6/全面内战爆发/bluebox,
+    6.7/1947.6/挺进大别山/goldbox,
+    9.3/1947.10/《中国土地法大纲》/greenbox,
+    12.0/1948.9--1949.1/三大战役/redbox,
+    14.4/1949.4/渡江战役/purplebox}
+  {
+    \fill[white, draw=cline, line width=0.6pt] (\x,1.75) circle (2.7pt);
+    \node[smalllabel, above=3pt] at (\x,1.82) {\year};
+    \node[\st, text width=2.05cm, minimum height=0.9cm, below=8pt] at (\x,1.75) {\t};
+  }
+  \node[goldbox, text width=4.1cm] (q1) at (2.9,-0.25) {\textbf{争取和平民主}\\双十协定、政协协议};
+  \node[redbox, text width=4.1cm] (q2) at (7.7,-0.25) {\textbf{战略进攻}\\刘邓大军挺进大别山};
+  \node[greenbox, text width=4.1cm] (q3) at (12.5,-0.25) {\textbf{战略决战}\\辽沈、淮海、平津三大战役};
+  \draw[figarrow] (q1) -- (q2);
+  \draw[figarrow] (q2) -- (q3);
+  \node[graybox, text width=10.8cm] (win) at (7.7,-1.85) {\textbf{胜利原因}：党的领导、马克思主义中国化、人民群众支持、国际进步力量援助};
+\end{tikzpicture}

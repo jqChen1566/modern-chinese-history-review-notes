@@ -6,6 +6,8 @@ work/extract_questions.py
 # 构建中间产物
 work/master.md
 work/master_body.md
+work/master_latex.md
+work/tikz_build/
 work/draft_custom.docx
 work/docx_pre_word.docx
 work/docx_preview.pdf

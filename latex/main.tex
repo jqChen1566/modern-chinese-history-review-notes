@@ -13,8 +13,11 @@
 \definecolor{mybg}{HTML}{FAF6F0}
 
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{calc}
 \usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,fit,backgrounds,calc,decorations.pathreplacing,patterns,matrix}
 \usepackage{longtable}
 \usepackage{booktabs}
 \usepackage{ragged2e}
@@ -97,6 +100,8 @@
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
+\input{../figures/tikz/style.tex}
+
 \begin{document}
 \thispagestyle{empty}
 \begin{titlepage}
@@ -162,6 +167,12 @@
 中国特色社会主义新时代 & 2012年以来 &
 党和国家事业取得历史性成就、发生历史性变革，全面建成小康社会，开启全面建设社会主义现代化国家新征程，以中国式现代化全面推进中华民族伟大复兴。 \\
 \end{longtable}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig01_periods.tex}}
+\caption{中国近现代史历史分期总览}
+\end{figure}
 
 \subsection{二、贯穿全书的基本线索}\label{ux4e8cux8d2fux7a7fux5168ux4e66ux7684ux57faux672cux7ebfux7d22}
 
@@ -360,6 +371,12 @@
   \textbf{历史定位}：鸦片战争是中国近代史的起点。战后中国由封建社会逐步变为半殖民地半封建社会，社会主要矛盾和革命任务发生根本变化，中国人民开始进行反帝反封建的资产阶级民主革命。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig02_opium_war.tex}}
+\caption{鸦片战争与近代中国社会转型}
+\end{figure}
+
 \subsubsection{二、半殖民地半封建社会的性质与特征}\label{ux4e8cux534aux6b96ux6c11ux5730ux534aux5c01ux5efaux793eux4f1aux7684ux6027ux8d28ux4e0eux7279ux5f81}
 
 \begin{itemize}
@@ -378,6 +395,12 @@
   \textbf{两大历史任务}：争取民族独立、人民解放；实现国家富强、人民幸福。前一个任务为后一个任务扫清障碍、创造必要前提。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig04_two_tasks.tex}}
+\caption{近代中国两大历史任务及其相互关系}
+\end{figure}
+
 \subsubsection{三、资本-帝国主义的侵略方式}\label{ux4e09ux8d44ux672c-ux5e1dux56fdux4e3bux4e49ux7684ux4fb5ux7565ux65b9ux5f0f}
 
 \begin{itemize}
@@ -393,6 +416,12 @@
 \item
   \textbf{入侵的双重影响}：一方面破坏中国主权和经济，使中国逐步沦为半殖民地半封建社会，给中国人民带来深重灾难；另一方面在客观上冲击自然经济，刺激中国资本主义产生和工人阶级成长。但列强绝不允许中国成为独立的资本主义国家，\textbf{侵略是中国近代贫穷落后的总根源}。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig03_aggression.tex}}
+\caption{列强侵略的四条路径与双重影响}
+\end{figure}
 
 \subsubsection{四、反抗外国侵略的斗争}\label{ux56dbux53cdux6297ux5916ux56fdux4fb5ux7565ux7684ux6597ux4e89}
 
@@ -491,6 +520,12 @@
   \textbf{三种政治力量探索概览}：农民阶级发动太平天国运动，是反封建反侵略的旧式农民战争，因农民阶级局限性而失败；地主阶级洋务派开展洋务运动，是自上而下的自救运动，只学技术不改制度，甲午战败宣告失败；资产阶级维新派发动戊戌维新，是自上而下的资产阶级改良运动，脱离群众、依靠没有实权的皇帝，被守旧势力镇压；资产阶级革命派发动辛亥革命（见第三章），推翻君主专制制度，但未能改变半殖民地半封建社会性质。历史证明，这些力量和方案都不能完成反帝反封建的任务。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig05_three_forces.tex}}
+\caption{近代中国不同政治力量对国家出路的探索}
+\end{figure}
+
 \subsubsection{一、太平天国运动}\label{ux4e00ux592aux5e73ux5929ux56fdux8fd0ux52a8}
 
 \begin{itemize}
@@ -511,6 +546,12 @@
   \textbf{历史教训}：在半殖民地半封建的中国，农民具有伟大的革命潜力，但不能担负起领导反帝反封建斗争取得胜利的重任，单纯的农民战争不能完成民族独立和人民解放的历史任务。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig06_taiping.tex}}
+\caption{太平天国运动兴衰与历史启示}
+\end{figure}
+
 \subsubsection{二、洋务运动}\label{ux4e8cux6d0bux52a1ux8fd0ux52a8}
 
 \begin{itemize}
@@ -528,6 +569,12 @@
 \item
   \textbf{失败标志与教训}：甲午战争中北洋海军全军覆没，标志着洋务运动的失败。失败说明，不触动封建制度的单纯技术引进不能使中国走上富强道路。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig07_yangwu.tex}}
+\caption{洋务运动知识结构}
+\end{figure}
 
 \subsubsection{三、戊戌维新运动}\label{ux4e09ux620aux620cux7ef4ux65b0ux8fd0ux52a8}
 
@@ -548,6 +595,12 @@
 \item
   \textbf{历史教训}：在半殖民地半封建的旧中国，企图通过统治者自上而下的改良道路是根本行不通的，必须用革命手段推翻帝国主义、封建主义联合统治的社会制度。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig08_wuxu.tex}}
+\caption{戊戌维新运动进程与失败原因}
+\end{figure}
 
 \subsection{易混辨析}\label{ux6613ux6df7ux8fa8ux6790-1}
 
@@ -689,6 +742,12 @@
   \textbf{国际影响}：打击了帝国主义在华势力，推动了亚洲各国民族解放运动，为后来中国共产党领导的革命事业提供了经验和条件。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig09_xinhai.tex}}
+\caption{辛亥革命进程、功绩与失败}
+\end{figure}
+
 \subsubsection{五、辛亥革命的失败及原因}\label{ux4e94ux8f9bux4ea5ux9769ux547dux7684ux5931ux8d25ux53caux539fux56e0}
 
 \begin{itemize}
@@ -794,6 +853,12 @@
   \textbf{伟大开端}：1919年五四运动是中国新民主主义革命的开端。五四运动中工人阶级登上政治舞台，促进了马克思主义在中国的传播及其同中国工人运动的结合，为中国共产党的成立作了思想上干部上的准备。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig10_new_democratic.tex}}
+\caption{新民主主义革命的历史背景、特点与开端}
+\end{figure}
+
 \subsubsection{一、新文化运动与五四运动}\label{ux4e00ux65b0ux6587ux5316ux8fd0ux52a8ux4e0eux4e94ux56dbux8fd0ux52a8}
 
 \begin{itemize}
@@ -849,6 +914,12 @@
 \item
   \textbf{失败原因与教训}：客观上是反革命力量强大，资产阶级发生动摇，蒋介石、汪精卫集团先后叛变革命；主观上是中国共产党处在幼年时期，缺乏政治经验，不善于把马克思主义基本原理同中国革命具体实际结合，党内以陈独秀为代表的右倾机会主义错误在领导机关中占了统治地位。大革命失败使中国共产党认识到掌握革命领导权、坚持武装斗争、解决农民土地问题、加强自身建设的重要性。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig11_party_founding.tex}}
+\caption{中国共产党成立与大革命兴起}
+\end{figure}
 
 \subsection{易混辨析}\label{ux6613ux6df7ux8fa8ux6790-3}
 
@@ -960,6 +1031,12 @@
   \textbf{土地革命路线}：坚定地依靠贫农、雇农，联合中农，限制富农，保护中小工商业者，消灭地主阶级；以乡为单位，按人口平分土地，在原耕地基础上实行抽多补少、抽肥补瘦。土地革命使农民分得土地，调动了农民革命和生产积极性。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig12_rural_path.tex}}
+\caption{中国革命新道路：农村包围城市、武装夺取政权}
+\end{figure}
+
 \subsubsection{四、土地革命战争的曲折与遵义会议}\label{ux56dbux571fux5730ux9769ux547dux6218ux4e89ux7684ux66f2ux6298ux4e0eux9075ux4e49ux4f1aux8bae}
 
 \begin{itemize}
@@ -977,6 +1054,12 @@
 \item
   \textbf{长征精神}：把全国人民和中华民族的根本利益看得高于一切，坚定革命的理想和信念；不怕任何艰难险阻，不惜付出一切牺牲；坚持独立自主、实事求是，一切从实际出发；顾全大局、严守纪律、紧密团结；紧紧依靠人民群众，同人民群众生死相依、患难与共、艰苦奋斗。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig13_zunyi_long_march.tex}}
+\caption{遵义会议与长征：从转折走向胜利}
+\end{figure}
 
 \subsubsection{五、总结历史经验与思想理论建设}\label{ux4e94ux603bux7ed3ux5386ux53f2ux7ecfux9a8cux4e0eux601dux60f3ux7406ux8bbaux5efaux8bbe}
 
@@ -1087,6 +1170,12 @@
   \textbf{统一战线建立的意义}：抗日民族统一战线正式形成，使全国各党派、各民族、各阶级、各阶层和海外华侨聚集在抗战旗帜下，为全民族抗战提供了政治保证和组织基础；国共两党合作、两个战场相互配合，为抗战胜利奠定了重要基础。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig14_united_front.tex}}
+\caption{抗日民族统一战线与两个战场}
+\end{figure}
+
 \subsubsection{三、正面战场与敌后战场}\label{ux4e09ux6b63ux9762ux6218ux573aux4e0eux654cux540eux6218ux573a}
 
 \begin{itemize}
@@ -1105,6 +1194,12 @@
   \textbf{敌后战场}：中国共产党领导的八路军、新四军深入敌后，开辟敌后战场，开展游击战争，建立抗日根据地。平型关大捷打破了日军不可战胜的神话，百团大战沉重打击了日军。在战略相持阶段，敌后游击战争成为主要的抗日作战方式。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig15_resistance_phases.tex}}
+\caption{抗日战争三个阶段与主要战场}
+\end{figure}
+
 \subsubsection{四、中国共产党是抗战的中流砥柱}\label{ux56dbux4e2dux56fdux5171ux4ea7ux515aux662fux6297ux6218ux7684ux4e2dux6d41ux7825ux67f1}
 
 \begin{itemize}
@@ -1122,6 +1217,12 @@
 \item
   \textbf{自身建设}：加强党的自身建设，中共七大确立毛泽东思想为党的指导思想，为抗战胜利和新民主主义革命胜利奠定思想基础。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig16_mainstay.tex}}
+\caption{中国共产党是抗日战争的中流砥柱}
+\end{figure}
 
 \subsubsection{五、抗日战争的胜利及其意义}\label{ux4e94ux6297ux65e5ux6218ux4e89ux7684ux80dcux5229ux53caux5176ux610fux4e49}
 
@@ -1231,6 +1332,12 @@
   \textbf{解放战争进程}：人民解放军实行积极防御方针，粉碎国民党军队的全面进攻和重点进攻。1947年6月，刘伯承、邓小平率晋冀鲁豫野战军主力挺进大别山，揭开了战略进攻的序幕。1948年9月至1949年1月，人民解放军先后进行辽沈、淮海、平津三大战役，基本消灭国民党军队主力。1949年4月渡江战役取得胜利，南京解放，统治中国22年的国民党政权覆灭。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig17_liberation.tex}}
+\caption{解放战争进程与战略决战}
+\end{figure}
+
 \subsubsection{二、解放区土地改革与第二条战线}\label{ux4e8cux89e3ux653eux533aux571fux5730ux6539ux9769ux4e0eux7b2cux4e8cux6761ux6218ux7ebf}
 
 \begin{itemize}
@@ -1244,6 +1351,12 @@
 \item
   \textbf{国民党统治危机}：国民党统治区政治腐败、经济崩溃、民生凋敝，国民党政府在军事战线上和政治战线上都打了败仗，处在全民的包围之中。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig18_land_policy.tex}}
+\caption{新民主主义革命时期土地政策演变}
+\end{figure}
 
 \subsubsection{三、中国共产党与民主党派的团结合作}\label{ux4e09ux4e2dux56fdux5171ux4ea7ux515aux4e0eux6c11ux4e3bux515aux6d3eux7684ux56e2ux7ed3ux5408ux4f5c}
 
@@ -1398,6 +1511,12 @@
   \textbf{改造评价}：后期存在要求过急、工作过粗、改变过快等缺点，但社会主义改造的完成是中国历史上最深刻最伟大的社会变革之一。
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig19_general_line.tex}}
+\caption{过渡时期总路线：“一体两翼”}
+\end{figure}
+
 \subsubsection{三、社会主义基本制度的确立}\label{ux4e09ux793eux4f1aux4e3bux4e49ux57faux672cux5236ux5ea6ux7684ux786eux7acb}
 
 \begin{itemize}
@@ -1427,6 +1546,12 @@
 \item
   \textbf{工业体系和国民经济体系的意义}：从根本上解决了工业化``从无到有''的问题，使中国在赢得政治独立后进一步赢得经济独立；为社会主义现代化建设奠定了牢固的物质技术基础，为改革开放和对外经济贸易往来创造了前提，增强了中国抵御外部风险、维护国家主权和安全的能力。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig20_socialist_exploration.tex}}
+\caption{社会主义建设道路的艰辛探索（1956—1976）}
+\end{figure}
 
 \subsection{易混辨析}\label{ux6613ux6df7ux8fa8ux6790-7}
 
@@ -1541,6 +1666,12 @@
 \item
   \textbf{开创标志}：以邓小平同志为主要代表的中国共产党人，深刻总结新中国成立以来正反两方面经验，围绕什么是社会主义、怎样建设社会主义这一根本问题，创立了邓小平理论，成功开创了中国特色社会主义。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig21_reform_timeline.tex}}
+\caption{改革开放和社会主义现代化建设新时期}
+\end{figure}
 
 \subsubsection{三、中国特色社会主义的接续发展}\label{ux4e09ux4e2dux56fdux7279ux8272ux793eux4f1aux4e3bux4e49ux7684ux63a5ux7eedux53d1ux5c55}
 
@@ -1697,6 +1828,18 @@
 \item
   \textbf{本质要求与战略安排}：中国式现代化的本质要求是坚持中国共产党领导，坚持中国特色社会主义，实现高质量发展，发展全过程人民民主，丰富人民精神世界，实现全体人民共同富裕，促进人与自然和谐共生，推动构建人类命运共同体，创造人类文明新形态。党的二十大重申全面建成社会主义现代化强国分两步走：从2020年到2035年基本实现社会主义现代化；从2035年到本世纪中叶把我国建成富强民主文明和谐美丽的社会主义现代化强国。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig22_modernization.tex}}
+\caption{中国式现代化：特征、本质要求与战略安排}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig23_third_resolution.tex}}
+\caption{第三个历史决议与“十个坚持”}
+\end{figure}
 
 \subsection{易混辨析}\label{ux6613ux6df7ux8fa8ux6790-9}
 
@@ -2220,6 +2363,12 @@
 \item
   \textbf{重要意义}：有利于丰富``一国两制''实践内涵，促进香港、澳门更好融入国家发展大局；有利于深化内地与港澳合作，建设国际一流湾区和世界级城市群；有利于构建新发展格局、推动高质量发展，为中国式现代化提供示范和支撑。
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{../figures/tikz/fig24_gba.tex}}
+\caption{粤港澳大湾区：“9+2”城市群与重大合作平台}
+\end{figure}
 
 \subsection{专题十
 《中共中央关于党的百年奋斗重大成就和历史经验的决议》}\label{ux4e13ux9898ux5341-ux4e2dux5171ux4e2dux592eux5173ux4e8eux515aux7684ux767eux5e74ux594bux6597ux91cdux5927ux6210ux5c31ux548cux5386ux53f2ux7ecfux9a8cux7684ux51b3ux8bae}

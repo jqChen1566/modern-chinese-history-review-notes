@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[figline,-{Stealth[length=2.4mm]}] (0.2,0) -- (15.6,0);
+  \foreach \x/\date/\title/\st/\desc in {
+    1.7/1840--1919/旧民主主义革命时期/bluebox/农民、地主、资产阶级先后探索国家出路,
+    5.0/1919--1949/新民主主义革命时期/redbox/中国共产党领导人民推翻三座大山，建立新中国,
+    8.3/1949--1978/社会主义革命和建设时期/goldbox/确立社会主义制度，艰辛探索建设道路,
+    11.6/1978--2012/改革开放新时期/greenbox/开创、坚持和发展中国特色社会主义,
+    14.5/2012以来/中国特色社会主义新时代/purplebox/历史性成就与变革，迈向民族复兴}
+  {
+    \fill[fill=white, draw=cline, line width=0.6pt] (\x,0) circle (3.2pt);
+    \node[figlabel, above=5pt] at (\x,0.08) {\date};
+    \node[\st, text width=2.55cm, minimum height=1.05cm, below=7pt] at (\x,-0.05) {\textbf{\title}\\[2pt]\footnotesize \desc};
+  }
+\end{tikzpicture}

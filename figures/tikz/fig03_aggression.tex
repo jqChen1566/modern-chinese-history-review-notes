@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[goldbox, text width=3.0cm] (root) at (7.7,3.0) {资本-帝国主义侵略\\近代中国落后总根源};
+  \node[bluebox, text width=2.4cm] (m) at (1.4,1.35) {军事侵略\\战争、割地、赔款};
+  \node[purplebox, text width=2.4cm] (p) at (5.4,1.35) {政治控制\\内政、外交、海关};
+  \node[greenbox, text width=2.4cm] (e) at (10.0,1.35) {经济掠夺\\关税、倾销、资本输出};
+  \node[goldbox, text width=2.4cm] (c) at (14.0,1.35) {文化渗透\\宗教、报刊、教育};
+  \foreach \n in {m,p,e,c} \draw[figarrow] (root.south) -- ++(0,-0.3) -| (\n.north);
+  \node[redbox, text width=5.0cm] (neg) at (4.2,-1.0) {深重灾难\\主权破坏、经济命脉受控、人民贫困};
+  \node[greenbox, text width=5.0cm] (obj) at (11.3,-1.0) {客观刺激\\自然经济解体、资本主义产生、工人阶级成长};
+  \draw[figarrow] (7.7,0.65) -- ++(0,-0.4) -| (neg.north);
+  \draw[figarrow] (7.7,0.65) -- ++(0,-0.4) -| (obj.north);
+  \node[figtitle] at (7.7,4.25) {列强侵略的四条路径与双重影响};
+  \node[smalllabel] at (7.7,-1.95) {侵略不允许中国成为独立资本主义国家，反帝反封建是近代革命的首要任务};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.65) {新民主主义革命时期土地政策演变};
+  \node[bluebox, text width=4.2cm, minimum height=1.3cm] (p1) at (2.8,1.75) {\textbf{土地革命战争时期}\\依靠贫雇农、联合中农\\限制富农、保护中小工商业\\消灭地主阶级\\按人口平分土地};
+  \node[goldbox, text width=4.2cm, minimum height=1.3cm] (p2) at (7.7,1.75) {\textbf{抗日战争时期}\\减租减息\\减轻农民负担\\团结一切抗日力量};
+  \node[greenbox, text width=4.2cm, minimum height=1.3cm] (p3) at (12.6,1.75) {\textbf{解放战争时期}\\《五四指示》\\没收地主土地分配给农民\\《中国土地法大纲》\\耕者有其田};
+  \draw[figarrow] (p1) -- node[above, smalllabel] {民族危机} (p2);
+  \draw[figarrow] (p2) -- node[above, smalllabel] {矛盾变化} (p3);
+  \node[redbox, text width=3.6cm] (a1) at (2.8,-0.45) {发动农民\\巩固根据地};
+  \node[goldbox, text width=3.6cm] (a2) at (7.7,-0.45) {巩固抗日民族\\统一战线};
+  \node[greenbox, text width=3.6cm] (a3) at (12.6,-0.45) {激发积极性\\支援解放战争};
+  \draw[figarrow] (p1.south) -- (a1.north);
+  \draw[figarrow] (p2.south) -- (a2.north);
+  \draw[figarrow] (p3.south) -- (a3.north);
+  \node[goldbox, text width=12.2cm] (meaning) at (7.7,-1.85) {\textbf{共同主线}：根据社会主要矛盾和革命任务变化，始终代表广大农民根本利益，使农民成为反帝反封建主力军};
+\end{tikzpicture}

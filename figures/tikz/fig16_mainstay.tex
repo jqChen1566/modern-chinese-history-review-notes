@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.9) {中国共产党是抗日战争的中流砥柱};
+  \node[redbox, text width=4.2cm, minimum height=0.9cm] (core) at (7.7,2.2) {\textbf{中流砥柱}\\抗战胜利的关键};
+  \node[bluebox, text width=3.4cm] (a) at (1.8,0.7) {率先举起抗日旗帜\\倡导抗日民族统一战线};
+  \node[purplebox, text width=3.4cm] (b) at (5.7,0.7) {全面抗战路线\\持久战战略总方针};
+  \node[greenbox, text width=3.4cm] (c) at (9.7,0.7) {开辟敌后战场\\开展游击战争};
+  \node[goldbox, text width=3.4cm] (d) at (13.4,0.7) {坚持抗战、团结、进步\\维护统一战线};
+  \node[bluebox, text width=5.6cm] (e) at (3.8,-1.25) {抗日民主根据地建设\\“三三制”、减租减息、大生产、整风};
+  \node[redbox, text width=5.6cm] (f) at (11.0,-1.25) {党的自身建设\\中共七大确立毛泽东思想为指导思想};
+  \foreach \n in {a,b,c,d} \draw[figarrow] (core.south) -- ++(0,-0.25) -| (\n.north);
+  \draw[figarrow] (a.south) -- ++(0,-0.3) -| (e.north);
+  \draw[figarrow] (c.south) -- ++(0,-0.3) -| (e.north);
+  \draw[figarrow] (b.south) -- ++(0,-0.3) -| (f.north);
+  \draw[figarrow] (d.south) -- ++(0,-0.3) -| (f.north);
+\end{tikzpicture}

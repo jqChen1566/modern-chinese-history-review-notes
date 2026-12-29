@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.65) {辛亥革命：进程、功绩与失败};
+  \draw[figline,-{Stealth[length=2.4mm]}] (0.3,2.35) -- (15.5,2.35);
+  \foreach \x/\year/\t/\st in {
+    1.5/1894/兴中会/bluebox,
+    4.2/1905/中国同盟会/bluebox,
+    7.0/1911.10/武昌起义/goldbox,
+    9.8/1912.1/中华民国成立/redbox,
+    12.3/1912.2/清帝退位/greenbox,
+    14.4/1912.3/袁世凯窃权/graybox}
+  {
+    \fill[white, draw=cline, line width=0.6pt] (\x,2.35) circle (2.8pt);
+    \node[smalllabel, above=3pt] at (\x,2.42) {\year};
+    \node[\st, text width=2.05cm, minimum height=0.85cm, below=8pt] at (\x,2.35) {\t};
+  }
+  \node[greenbox, text width=4.3cm] (win) at (3.3,0.0) {\textbf{历史功绩}\\推翻帝制、建立共和\\思想解放、社会变革};
+  \node[redbox, text width=4.3cm] (fail) at (8.0,0.0) {\textbf{失败原因}\\民族资产阶级软弱妥协\\无彻底纲领、未发动群众\\无坚强政党、无革命武装};
+  \node[goldbox, text width=4.0cm] (lesson) at (12.8,0.0) {\textbf{历史结论}\\资产阶级共和国方案行不通};
+  \draw[figarrow] (win) -- (fail);
+  \draw[figarrow] (fail) -- (lesson);
+\end{tikzpicture}

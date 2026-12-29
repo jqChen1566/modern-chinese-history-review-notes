@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[figline,-{Stealth[length=2.4mm]}] (0.4,0) -- (15.4,0);
+  \foreach \x/\year/\t/\st in {
+    1.6/1851年1月/金田起义/bluebox,
+    5.0/1853年3月/定都天京/bluebox,
+    8.7/1853年/《天朝田亩制度》/goldbox,
+    11.5/1859年/《资政新篇》/purplebox,
+    14.2/1864年7月/天京陷落/graybox}
+  {
+    \fill[white, draw=cline, line width=0.6pt] (\x,0) circle (3.2pt);
+    \node[figlabel, above=4pt] at (\x,0.05) {\year};
+    \node[\st, text width=2.3cm, minimum height=0.9cm, above=18pt] at (\x,0) {\t};
+    \draw[figconnect] (\x,0.1) -- (\x,0.45);
+  }
+  \node[redbox, text width=5.0cm] (why) at (3.4,-1.55) {\textbf{失败原因}\\农民阶级局限性；领导集团腐败分裂；战略失误};
+  \node[goldbox, text width=5.0cm] (lesson) at (9.9,-1.55) {\textbf{历史教训}\\农民是主力军，但不能独立领导中国革命};
+  \draw[figarrow] (why) -- (lesson);
+  \node[figtitle] at (7.7,3.1) {太平天国运动兴衰与历史启示};
+\end{tikzpicture}

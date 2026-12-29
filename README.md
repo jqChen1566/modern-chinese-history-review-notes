@@ -1,6 +1,6 @@
 # 中国近代史纲要复习资料
 
-依据马克思主义理论研究和建设工程重点教材《中国近现代史纲要（2023年版）》编写，覆盖导言和十章，对照2026—2027学年复习范围38个考点组织内容，含教材“学习思考”10组37道课后习题的逐题解答。仓库同时提供**完整版**和**精简版**：完整版保留章节知识梳理、五个附录和37道课后习题详解；精简版按38个考点编排，每个考点对应若干 K 编号知识点，覆盖全部考点内容。
+依据马克思主义理论研究和建设工程重点教材《中国近现代史纲要（2023年版）》编写，覆盖导言和十章，对照2026—2027学年复习范围38个考点组织内容，含教材“学习思考”10组37道课后习题的逐题解答。完整版配有24幅 TikZ 知识图；仓库同时提供**完整版**和**精简版**：完整版保留章节知识梳理、24幅图、五个附录和37道课后习题详解；精简版按38个考点编排，每个考点对应若干 K 编号知识点，覆盖全部考点内容。
 
 ## 文件说明
 
@@ -8,12 +8,14 @@
 
 | 文件 | 用途 |
 |---|---|
-| `中国近代史纲要复习资料.md` | 完整 Markdown 稿，适合直接阅读、检索和二次编辑 |
-| `中国近代史纲要复习资料.html` | 单文件离线网页，支持目录导航、全文检索、答案展开与折叠、打印样式 |
-| `中国近代史纲要复习资料.docx` | Word 版，A4 页面，含封面、自动目录、页眉页脚、答案底纹框，共 102 页 |
-| `中国近代史纲要复习资料.pdf` | LaTeX 排版导出的 PDF，共 94 页，含书签目录 |
-| `latex/main.tex` | 完整版 LaTeX 源文件，使用 XeLaTeX 编译 |
+| `中国近代史纲要复习资料.md` | 完整 Markdown 稿，含24幅图链接，适合直接阅读、检索和二次编辑 |
+| `中国近代史纲要复习资料.html` | 单文件离线网页（内嵌24幅图），支持目录导航、全文检索、答案展开与折叠、打印样式 |
+| `中国近代史纲要复习资料.docx` | Word 版，A4 页面，含封面、自动目录、页眉页脚、24幅图、答案底纹框，共 110 页 |
+| `中国近代史纲要复习资料.pdf` | LaTeX 排版，含24幅矢量 TikZ 图，共 102 页，含书签目录 |
+| `latex/main.tex` | 完整版 LaTeX 源文件，使用 XeLaTeX 编译，图表使用原生 TikZ |
 | `latex/main.pdf` | 与根目录完整版 PDF 相同的 LaTeX 编译结果 |
+| `figures/tikz/` | 24幅 TikZ 图源码与统一样式 `style.tex` |
+| `figures/png/` | 24幅图的300 dpi PNG导出，用于 Markdown、HTML 和 Word |
 | `src/` | 完整版分章 Markdown 源稿，共 16 个文件 |
 | `中国近代史复习.rar` | 完整版四种成品、LaTeX 源文件及编译 PDF 的压缩包 |
 
@@ -38,7 +40,7 @@
 
 ## 使用建议
 
-完整版适合系统复习：先看“全书总览”的“2026—2027学年复习范围38个考点对照”表定位考点，再结合各章导学、时间线、知识框架和易混辨析掌握内容，最后用书末“附录五 课后习题详解”检查能否独立作答。
+完整版适合系统复习：先看“全书总览”的“2026—2027学年复习范围38个考点对照”表定位考点，再结合各章导学、时间线、知识框架、24幅 TikZ 图和易混辨析掌握内容，最后用书末“附录五 课后习题详解”检查能否独立作答。TikZ 图把时间线、逻辑关系、因果结构和知识框架可视化，可先看图回忆，再回读正文。
 
 精简版适合考前快速背诵：先看“38个考点与知识点对应总表”，按考点回忆 K 编号知识点；再读正文“对应知识点—速记—常见设问”，确保每个考点都能完整复述。精简版不删减38个考点的知识内容，教材37道课后习题原文及详解仍保留在完整版附录五，精简版附录提供37道题与考点的索引。
 
@@ -59,11 +61,12 @@ HTML 文件双击即可在浏览器中打开，不依赖网络。搜索框支持
 ```powershell
 python work\build_md.py
 python work\build_html.py
+python work\build_tikz_figures.py
 python work\make_reference.py
 pandoc work\master.md -o work\draft_custom.docx --reference-doc=work\reference_custom.docx --toc --toc-depth=2
 python work\postprocess_docx.py work\draft_custom.docx work\docx_pre_word.docx
 python work\word_finalize.py work\docx_pre_word.docx "中国近代史纲要复习资料.docx" work\docx_preview.pdf
-pandoc work\master.md -t latex -s --template=work\templates\book.latex -o latex\main.tex
+pandoc work\master_latex.md -t latex -s --template=work\templates\book.latex -o latex\main.tex
 
 python work\build_compact_md.py
 python work\build_compact_html.py

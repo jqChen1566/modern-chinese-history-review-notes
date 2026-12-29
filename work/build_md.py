@@ -20,6 +20,28 @@ lang: zh-CN
 (WORK / "master_body.md").write_text(body, encoding="utf-8")
 (WORK / "master.md").write_text(yaml_header + body, encoding="utf-8")
 
+image_re = re.compile(r"^!\[([^\]]+)\]\(figures/png/([^)]+)\.png\)$", re.M)
+
+
+def latex_figure(match):
+    caption = re.sub(r"^图\d+\s*", "", match.group(1))
+    stem = match.group(2)
+    block = (
+        "```{=latex}\n"
+        "\\begin{figure}[H]\n"
+        "\\centering\n"
+        "\\resizebox{0.96\\linewidth}{!}{\\input{../figures/tikz/" + stem + ".tex}}\n"
+        "\\caption{" + caption + "}\n"
+        "\\end{figure}\n"
+        "```"
+    )
+    return block
+
+
+latex_body, figure_count = image_re.subn(latex_figure, body)
+print("latex_figures", figure_count)
+(WORK / "master_latex.md").write_text(yaml_header + latex_body, encoding="utf-8")
+
 
 def slugify(text):
     text = text.strip().lower()

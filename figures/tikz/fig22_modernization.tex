@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.9) {中国式现代化：特征、本质要求与战略安排};
+  \node[redbox, text width=4.0cm, minimum height=0.85cm] (core) at (7.7,2.45) {\textbf{中国式现代化}\\中国共产党领导的社会主义现代化};
+  \node[bluebox, text width=2.6cm] (f1) at (1.6,1.1) {人口规模巨大};
+  \node[bluebox, text width=2.6cm] (f2) at (4.6,1.1) {全体人民共同富裕};
+  \node[bluebox, text width=2.6cm] (f3) at (7.7,1.1) {物质文明和精神文明相协调};
+  \node[bluebox, text width=2.6cm] (f4) at (10.8,1.1) {人与自然和谐共生};
+  \node[bluebox, text width=2.6cm] (f5) at (13.8,1.1) {走和平发展道路};
+  \foreach \n in {f1,f2,f3,f4,f5} \draw[figarrow] (core.south) -- ++(0,-0.2) -| (\n.north);
+  \node[goldbox, text width=6.0cm] (ess) at (4.3,-1.15) {\textbf{本质要求}\\党的领导、中国特色社会主义、高质量发展\\全过程人民民主、精神世界、共同富裕\\人与自然和谐共生、人类命运共同体、文明新形态};
+  \node[greenbox, text width=6.0cm] (step) at (11.2,-1.15) {\textbf{两步走战略安排}\\2020—2035：基本实现社会主义现代化\\2035—本世纪中叶：建成社会主义现代化强国};
+  \draw[figarrow] (ess) -- (step);
+  \node[graybox, text width=12.2cm] (five) at (7.7,-2.65) {\textbf{五个重大原则}：坚持和加强党的全面领导；坚持中国特色社会主义道路；坚持以人民为中心；坚持深化改革开放；坚持发扬斗争精神};
+\end{tikzpicture}

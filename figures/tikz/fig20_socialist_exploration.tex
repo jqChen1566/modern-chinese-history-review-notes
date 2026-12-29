@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.75) {社会主义建设道路的艰辛探索（1956—1976）};
+  \draw[figline,-{Stealth[length=2.4mm]}] (0.3,1.65) -- (15.5,1.65);
+  \foreach \x/\year/\t/\st in {
+    1.5/1956/《论十大关系》\\中共八大/bluebox,
+    4.2/1957/《关于正确处理\\人民内部矛盾的问题》/bluebox,
+    7.1/1958/“大跃进”\\人民公社化/redbox,
+    10.2/1961--1962/八字方针\\七千人大会/goldbox,
+    12.8/1964/“四个现代化”/greenbox,
+    15.0/1966--1976/“文化大革命”/graybox}
+  {
+    \fill[white, draw=cline, line width=0.6pt] (\x,1.65) circle (2.7pt);
+    \node[smalllabel, above=3pt] at (\x,1.72) {\year};
+    \node[\st, text width=1.75cm, minimum height=1.0cm, below=8pt] at (\x,1.65) {\t};
+  }
+  \node[greenbox, text width=5.3cm] (ach) at (3.5,-0.45) {\textbf{建设成就}\\独立完整工业体系\\“两弹一星”、农业、教育、外交};
+  \node[goldbox, text width=5.3cm] (exp) at (10.2,-0.45) {\textbf{经验教训}\\实事求是、以经济建设为中心\\尊重规律、民主法制、党的领导};
+  \draw[figarrow] (ach) -- (exp);
+  \node[graybox, text width=11.5cm] (eval) at (7.7,-1.9) {\textbf{历史评价}：成就为主，探索艰辛；为改革开放和中国特色社会主义提供宝贵经验、理论准备、物质基础};
+\end{tikzpicture}

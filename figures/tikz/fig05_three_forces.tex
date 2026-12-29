@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[figtitle] at (7.7,3.55) {近代中国不同政治力量对国家出路的探索};
+  \node[bluebox, text width=3.1cm, minimum height=1.25cm] (farmer) at (1.8,2.0) {\textbf{农民阶级}\\太平天国运动\\反封建反侵略的旧式农民战争};
+  \node[goldbox, text width=3.1cm, minimum height=1.25cm] (yang) at (5.5,2.0) {\textbf{地主阶级洋务派}\\洋务运动\\“中体西用”的自救运动};
+  \node[purplebox, text width=3.1cm, minimum height=1.25cm] (wei) at (9.2,2.0) {\textbf{资产阶级维新派}\\戊戌维新\\自上而下的政治改良};
+  \node[redbox, text width=3.1cm, minimum height=1.25cm] (rev) at (12.9,2.0) {\textbf{资产阶级革命派}\\辛亥革命\\推翻帝制的民主革命};
+  \node[graybox, text width=3.1cm] (fail1) at (1.8,0.05) {农民阶级局限性\\缺乏科学理论领导};
+  \node[graybox, text width=3.1cm] (fail2) at (5.5,0.05) {只学技术不改制度\\依附列强、管理腐朽};
+  \node[graybox, text width=3.1cm] (fail3) at (9.2,0.05) {不敢否定封建主义\\脱离群众、依靠皇帝};
+  \node[graybox, text width=3.1cm] (fail4) at (12.9,0.05) {民族资产阶级软弱妥协\\未改变社会性质};
+  \draw[figarrow] (farmer) -- (fail1);
+  \draw[figarrow] (yang) -- (fail2);
+  \draw[figarrow] (wei) -- (fail3);
+  \draw[figarrow] (rev) -- (fail4);
+  \node[goldbox, text width=12.4cm] (conclusion) at (7.35,-1.55) {\textbf{共同结局}：都没有改变中国半殖民地半封建社会性质；历史呼唤新的阶级、新的政党和新的理论};
+  \foreach \n in {fail1,fail2,fail3,fail4} \draw[figdash] (\n.south) -- ++(0,-0.2) -| (conclusion.north);
+\end{tikzpicture}

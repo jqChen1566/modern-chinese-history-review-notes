@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[goldbox, text width=4.0cm, minimum height=1.0cm] (core) at (7.7,3.2) {\textbf{中体西用}\\中学为体、西学为用\\只学技术、不改制度};
+  \node[figtitle] at (7.7,4.25) {洋务运动的知识结构};
+  \node[bluebox, text width=3.2cm] (mil) at (1.9,1.35) {\textbf{近代军用工业}\\安庆军械所\\江南制造总局\\福州船政局\\天津机器局\\湖北枪炮厂};
+  \node[greenbox, text width=3.2cm] (civil) at (5.7,1.35) {\textbf{近代民用企业}\\轮船招商局\\开平矿务局\\天津电报局\\上海机器织布局};
+  \node[purplebox, text width=3.2cm] (navy) at (9.5,1.35) {\textbf{新式海陆军}\\福建、广东、南洋水师\\北洋水师为主力};
+  \node[goldbox, text width=3.2cm] (edu) at (13.3,1.35) {\textbf{新式学堂与留学}\\京师同文馆\\船政学堂\\官派留学生};
+  \foreach \n in {mil,civil,navy,edu} \draw[figarrow] (core.south) -- ++(0,-0.3) -| (\n.north);
+  \node[redbox, text width=5.2cm] (nature) at (3.8,-1.25) {\textbf{性质}\\地主阶级自救运动};
+  \node[graybox, text width=5.2cm] (fail) at (10.3,-1.25) {\textbf{失败原因}\\封建性、依赖性、腐朽性};
+  \node[smalllabel] at (7.7,-2.3) {甲午战争中北洋海军全军覆没，标志洋务运动失败；不触动封建制度的技术引进不能使中国富强};
+\end{tikzpicture}
