@@ -10,10 +10,15 @@ from docx.shared import Cm, Pt, RGBColor
 
 src = Path(sys.argv[1])
 out = Path(sys.argv[2])
+profile = sys.argv[3] if len(sys.argv) > 3 else "full"
 
 doc = Document(src)
-doc.core_properties.title = "中国近现代史纲要复习资料"
-doc.core_properties.subject = "中国近现代史纲要（2023年版）课程复习资料"
+if profile == "compact":
+    doc.core_properties.title = "中国近代史纲要复习资料（精简版）"
+    doc.core_properties.subject = "38个复习考点与知识点一一对应"
+else:
+    doc.core_properties.title = "中国近代史纲要复习资料"
+    doc.core_properties.subject = "中国近现代史纲要（2023年版）课程复习资料"
 doc.core_properties.author = "复习资料"
 
 
@@ -61,7 +66,11 @@ if date_para is not None:
     tagline.alignment = WD_ALIGN_PARAGRAPH.CENTER
     tagline.paragraph_format.space_before = Pt(4)
     tagline.paragraph_format.space_after = Pt(12)
-    tr = tagline.add_run("导言与十章知识梳理 · 10组37道课后习题详解 · 大事年表与专题框架")
+    if profile == "compact":
+        cover_line = "38个复习考点与知识点一一对应 · 考点总表 · 课后习题索引"
+    else:
+        cover_line = "导言与十章知识梳理 · 10组37道课后习题详解 · 大事年表与专题框架"
+    tr = tagline.add_run(cover_line)
     set_run_font(tr, 11, "微软雅黑", "Microsoft YaHei", color=RGBColor(0x84, 0x23, 0x29))
     ppr = tagline._p.get_or_add_pPr()
     pbdr = OxmlElement("w:pBdr")

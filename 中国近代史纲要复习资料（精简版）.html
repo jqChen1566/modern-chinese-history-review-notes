@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国近代史纲要复习资料（精简版）</title>
+<meta name="description" content="按2026—2027学年38个复习考点编排的精简版复习资料，考点与知识点一一对应，覆盖全部考点知识内容。">
+<style>
+:root {
+  --ink: #24211f;
+  --muted: #665f58;
+  --paper: #f7f4ef;
+  --surface: #fffdf9;
+  --line: #e6ded3;
+  --accent: #842329;
+  --accent-2: #a83a3f;
+  --accent-soft: #f5e9e5;
+  --gold: #ba965a;
+  --sidebar: #211b19;
+  --sidebar-2: #2b2320;
+  --sidebar-text: #ece5da;
+  --sidebar-muted: #a99f92;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.88;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; }
+
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100; background: transparent; pointer-events: none; }
+.progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--accent-2)); }
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 312px;
+  background: var(--sidebar);
+  color: var(--sidebar-text);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.brand { padding: 28px 24px 16px; border-bottom: 1px solid rgba(255,255,255,.09); }
+.brand-kicker { display: block; color: var(--gold); font-family: var(--sans); font-size: 12px; letter-spacing: .16em; margin-bottom: 8px; }
+.brand-title { color: #fff; font-family: var(--sans); font-size: 25px; font-weight: 700; letter-spacing: .06em; text-decoration: none; }
+.brand-title:hover { text-decoration: none; color: #fff; }
+.brand-sub { margin: 8px 0 0; color: var(--sidebar-muted); font-family: var(--sans); font-size: 12.5px; line-height: 1.6; }
+
+.search-box { padding: 16px 20px 10px; position: relative; }
+.search-box input {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 8px;
+  background: rgba(255,255,255,.07);
+  color: #fff;
+  padding: 10px 34px 10px 12px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color .18s ease, background .18s ease;
+}
+.search-box input::placeholder { color: #958a7e; }
+.search-box input:focus { border-color: rgba(186,150,90,.8); background: rgba(255,255,255,.1); }
+.search-clear { position: absolute; right: 28px; top: 25px; border: 0; background: transparent; color: #b8aa99; font-size: 19px; cursor: pointer; display: none; line-height: 1; }
+.search-clear.show { display: block; }
+
+.toc { flex: 1; overflow-y: auto; padding: 8px 14px 26px; scrollbar-width: thin; scrollbar-color: #59473e transparent; }
+.toc::-webkit-scrollbar { width: 6px; }
+.toc::-webkit-scrollbar-thumb { background: #59473e; border-radius: 3px; }
+.toc-group { margin-bottom: 4px; }
+.toc-chapter {
+  display: block;
+  color: #e8dfd3;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.toc-chapter:hover { background: rgba(255,255,255,.07); text-decoration: none; color: #fff; }
+.toc-chapter.active { color: #fff; background: rgba(168,58,63,.35); box-shadow: inset 3px 0 0 var(--gold); }
+.toc-sections { display: none; margin: 0 0 6px 12px; padding-left: 10px; border-left: 1px solid rgba(255,255,255,.12); }
+.toc-group.open .toc-sections { display: block; }
+.toc-section { display: block; color: var(--sidebar-muted); font-family: var(--sans); font-size: 12.5px; line-height: 1.5; padding: 5px 8px; border-radius: 5px; }
+.toc-section:hover { color: #fff; text-decoration: none; }
+.toc-section.active { color: #fff; background: rgba(255,255,255,.08); }
+.sidebar-note { padding: 14px 20px 18px; border-top: 1px solid rgba(255,255,255,.08); color: #8f8377; font-family: var(--sans); font-size: 11.5px; line-height: 1.65; }
+
+/* Main */
+.main { margin-left: 312px; min-height: 100vh; }
+.hero {
+  position: relative;
+  padding: 66px clamp(28px, 6vw, 88px) 50px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(186,150,90,.18), transparent 36%),
+    radial-gradient(circle at 8% 90%, rgba(168,58,63,.28), transparent 40%),
+    linear-gradient(135deg, #211516 0%, #48181d 58%, #6d2227 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0, rgba(255,255,255,.035) 1px, transparent 1px, transparent 52px);
+  pointer-events: none;
+}
+.hero > * { position: relative; }
+.eyebrow { margin: 0 0 14px; color: #d7b77e; font-family: var(--sans); font-size: 12.5px; letter-spacing: .22em; }
+.hero-title { margin: 0; font-family: var(--sans); font-size: clamp(34px, 4.4vw, 52px); line-height: 1.2; font-weight: 800; letter-spacing: .05em; }
+.hero-sub { margin: 16px 0 0; color: #eadcd0; font-size: 17px; letter-spacing: .03em; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.hero-meta span { padding: 5px 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; color: #f0e4d6; font-family: var(--sans); font-size: 12.5px; background: rgba(255,255,255,.05); }
+
+.toolbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px clamp(18px, 4vw, 48px);
+  background: rgba(247,244,239,.93);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  font-family: var(--sans);
+}
+.toolbar-label { font-size: 13px; font-weight: 700; color: #433a33; margin-right: 2px; }
+.toolbar button {
+  border: 1px solid #d7c9ba; background: #fffdf9; color: #4d4038;
+  border-radius: 6px; padding: 5px 11px; font-size: 12.5px; cursor: pointer;
+}
+.toolbar button:hover { border-color: var(--accent-2); color: var(--accent); }
+.toolbar-hint { color: #8a7f74; font-size: 12px; }
+
+.content {
+  max-width: 980px;
+  margin: 30px auto 52px;
+  padding: 46px 58px 62px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 34px rgba(51, 35, 22, .055);
+}
+.content h1, .content h2, .content h3, .content h4 { font-family: var(--sans); color: #2a2320; scroll-margin-top: 72px; }
+.content h1 {
+  margin: 0 0 1.25em;
+  padding-bottom: .48em;
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: .02em;
+}
+.content > h1:not(:first-child) { margin-top: 0; }
+.content h2 {
+  margin: 2.15em 0 .8em;
+  padding-left: 13px;
+  border-left: 4px solid var(--accent-2);
+  font-size: 21px;
+  line-height: 1.45;
+}
+.content h3 {
+  margin: 1.7em 0 .55em;
+  font-size: 17.5px;
+  line-height: 1.5;
+  color: #3c2d27;
+}
+.content p { margin: .72em 0; text-align: justify; }
+.content strong { color: #3a201c; font-weight: 700; }
+.content ul, .content ol { padding-left: 1.5em; margin: .6em 0 .9em; }
+.content li { margin: .28em 0; }
+.content li > p { margin: .2em 0; }
+
+blockquote {
+  margin: 1em 0 1.3em;
+  padding: 14px 20px;
+  background: #faf6f0;
+  border-left: 4px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  color: #3f3731;
+}
+blockquote p { margin: .45em 0; }
+blockquote strong { color: var(--accent); }
+
+details.answer {
+  margin: 6px 0 20px;
+  border: 1px solid #e4d8ca;
+  border-radius: 10px;
+  background: #fbf8f3;
+  overflow: hidden;
+}
+details.answer > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 16px;
+  background: #f4eae2;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  user-select: none;
+}
+details.answer > summary::-webkit-details-marker { display: none; }
+details.answer > summary::after { content: "展开"; font-weight: 400; color: #8d665c; font-size: 12px; }
+details.answer[open] > summary::after { content: "收起"; }
+details.answer > summary:hover { background: #f0e2d7; }
+.answer-body { padding: 8px 20px 14px; }
+.answer-body blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.answer-body blockquote p:first-child { margin-top: .3em; }
+
+.table-wrap {
+  margin: 14px 0 24px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.table-wrap table { width: 100%; min-width: 560px; margin: 0; border-collapse: collapse; font-size: 14.5px; line-height: 1.7; }
+.table-wrap th, .table-wrap td { padding: 9px 12px; border-right: 1px solid #eee5da; border-bottom: 1px solid #eee5da; vertical-align: top; text-align: left; }
+.table-wrap th:last-child, .table-wrap td:last-child { border-right: 0; }
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+.table-wrap thead th { background: #f3ece3; color: #3f2f26; font-family: var(--sans); font-size: 13.5px; font-weight: 700; border-bottom: 2px solid #cdb9a4; white-space: nowrap; }
+.table-wrap tbody tr:nth-child(even) { background: #fbf8f3; }
+.table-wrap tbody tr:hover { background: #f8f1e9; }
+
+.footer { max-width: 980px; margin: 0 auto 46px; padding: 0 58px; color: #8a7e72; font-family: var(--sans); font-size: 12.5px; line-height: 1.7; }
+.footer p { margin: .3em 0; }
+
+/* Search results */
+.search-panel {
+  position: fixed; z-index: 90;
+  left: 330px; top: 86px;
+  width: min(590px, calc(100vw - 360px));
+  max-height: 70vh; overflow-y: auto;
+  background: #fffdf9;
+  border: 1px solid #d9cab9;
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(28,18,12,.24);
+  padding: 10px;
+  font-family: var(--sans);
+}
+.search-panel[hidden] { display: none; }
+.search-status { padding: 5px 8px 9px; color: #7c7065; font-size: 12.5px; border-bottom: 1px solid #eee5da; margin-bottom: 5px; }
+.search-result { display: block; padding: 9px 10px; border-radius: 8px; color: var(--ink); border: 0; background: transparent; width: 100%; text-align: left; cursor: pointer; }
+.search-result:hover, .search-result:focus { background: #f6eee6; outline: none; }
+.search-result .sr-meta { display: block; color: #9a6a55; font-size: 11.5px; margin-bottom: 2px; }
+.search-result .sr-title { display: block; font-size: 13.5px; font-weight: 700; color: #35251f; margin-bottom: 2px; }
+.search-result .sr-snippet { display: block; color: #5d534a; font-size: 12.5px; line-height: 1.65; }
+.search-panel mark { background: #f6d88e; color: inherit; padding: 0 1px; border-radius: 2px; }
+.flash { animation: flash 1.8s ease; border-radius: 6px; }
+@keyframes flash { 0%, 35% { background: #f9e3a8; } 100% { background: transparent; } }
+
+.back-to-top {
+  position: fixed; right: 26px; bottom: 26px; z-index: 60;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid #d8c7b6; background: #fffdf9; color: var(--accent);
+  font-size: 18px; cursor: pointer; box-shadow: 0 8px 20px rgba(30,20,14,.15);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+.back-to-top.show { opacity: 1; pointer-events: auto; }
+.menu-toggle { display: none; position: fixed; top: 14px; left: 14px; z-index: 80; border: 1px solid rgba(255,255,255,.35); border-radius: 7px; padding: 6px 12px; background: rgba(28,18,16,.72); color: #fff; font-family: var(--sans); font-size: 13px; cursor: pointer; backdrop-filter: blur(6px); }
+.sidebar-close { display: none; position: absolute; top: 14px; right: 12px; z-index: 75; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: rgba(255,255,255,.06); color: #e9ddcf; font-size: 20px; line-height: 1; cursor: pointer; }
+.overlay { display: none; position: fixed; inset: 0; z-index: 65; background: rgba(15,10,8,.5); }
+
+@media (max-width: 1080px) {
+  .sidebar { transform: translateX(-102%); transition: transform .25s ease; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .menu-toggle { display: block; }
+  body.menu-open .menu-toggle { display: none; }
+  .sidebar-close { display: block; }
+  .overlay.show { display: block; }
+  .search-panel { left: 18px; right: 18px; top: 78px; width: auto; max-height: 68vh; }
+  .hero { padding-top: 60px; }
+}
+@media (max-width: 680px) {
+  body { font-size: 15.5px; }
+  .hero { padding: 54px 22px 36px; }
+  .hero-sub { font-size: 15px; }
+  .toolbar { padding: 9px 14px; }
+  .toolbar-hint { display: none; }
+  .content { margin: 16px 10px 32px; padding: 26px 20px 36px; border-radius: 10px; }
+  .content h1 { font-size: 23px; }
+  .content h2 { font-size: 19px; margin-top: 1.8em; }
+  .content h3 { font-size: 16.5px; }
+  .footer { padding: 0 20px; }
+  .back-to-top { right: 14px; bottom: 14px; }
+}
+
+@media print {
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  body { background: #fff; font-size: 10.5pt; line-height: 1.72; }
+  .sidebar, .toolbar, .menu-toggle, .back-to-top, .search-panel, .overlay, .progress { display: none !important; }
+  .main { margin: 0; }
+  .hero { padding: 0 0 14px; color: #231b18; background: #fff; border-bottom: 2px solid #842329; }
+  .hero::before { display: none; }
+  .eyebrow { color: #842329; margin-bottom: 6px; }
+  .hero-title { color: #842329; font-size: 24pt; }
+  .hero-sub { color: #4b4038; font-size: 11pt; margin-top: 6px; }
+  .hero-meta { display: none; }
+  .content { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; border-radius: 0; }
+  .content h1 { page-break-before: always; break-before: page; font-size: 19pt; margin-top: 0; }
+  .content h1:first-child { page-break-before: auto; break-before: auto; }
+  .content h2 { font-size: 14pt; margin-top: 1.5em; page-break-after: avoid; }
+  .content h3 { font-size: 11.5pt; page-break-after: avoid; }
+  details.answer { border: 1px solid #d5c8ba; background: #fff; page-break-inside: avoid; break-inside: avoid; }
+  details.answer > summary { background: #f3ece3; }
+  .table-wrap { overflow: visible; border-color: #cfc2b5; }
+  .table-wrap table { min-width: 0; font-size: 9pt; }
+  .table-wrap thead { display: table-header-group; }
+  .table-wrap tr { page-break-inside: avoid; break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  .footer { max-width: none; padding: 18px 0 0; }
+}
+
+.hero { padding: 54px clamp(28px, 6vw, 82px) 42px; }
+.hero-title { font-size: clamp(32px, 4vw, 46px); }
+.content { max-width: 1020px; margin-top: 22px; padding: 34px 46px 48px; }
+.content h1 { font-size: 26px; margin-bottom: 1em; }
+.content h2 { margin: 1.55em 0 .55em; font-size: 19px; }
+.content p { margin: .55em 0; }
+.content ul, .content ol { margin: .45em 0 .75em; }
+.content li { margin: .22em 0; }
+.content h2 + p { margin-top: .3em; }
+.content p:has(> strong:only-child) { margin-top: .7em; margin-bottom: .25em; }
+.table-wrap { margin: 10px 0 18px; }
+.table-wrap table { font-size: 13.8px; line-height: 1.58; }
+.table-wrap th, .table-wrap td { padding: 7px 10px; }
+.table-wrap tbody td:nth-child(3) { white-space: nowrap; }
+.footer { margin-top: 10px; }
+@media (max-width: 680px) {
+  .hero { padding: 50px 20px 32px; }
+  .content { margin: 12px 10px 28px; padding: 24px 18px 32px; }
+  .content h1 { font-size: 22px; }
+  .content h2 { font-size: 18px; }
+}
+@media print {
+  .content h2 { margin-top: 1.2em; font-size: 13pt; }
+  .content li { margin: .12em 0; }
+  .table-wrap table { font-size: 8.6pt; }
+}
+
+</style>
+</head>
+<body>
+<div class="progress"><div id="progressBar"></div></div>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="打开目录">目录</button>
+<aside class="sidebar" id="sidebar">
+  <button class="sidebar-close" id="sidebarClose" type="button" aria-label="关闭目录">×</button>
+  <div class="brand">
+    <span class="brand-kicker">中国近现代史纲要 · 2023年版</span>
+    <a class="brand-title" href="#top">复习资料 · 精简版</a>
+    <p class="brand-sub">38个考点 · 知识点一一对应</p>
+  </div>
+  <div class="search-box">
+    <input id="searchInput" type="search" autocomplete="off" placeholder="搜索考点、知识点、关键词...">
+    <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">×</button>
+  </div>
+  <nav class="toc" id="toc" aria-label="目录">
+<div class="toc-group">
+<a class="toc-chapter" href="#_1">使用说明</a>
+<div class="toc-sections">
+<a class="toc-section" href="#_2">编排方式</a>
+<a class="toc-section" href="#_3">使用建议</a>
+<a class="toc-section" href="#_4">与完整版的关系</a>
+</div>
+</div>
+<div class="toc-group">
+<a class="toc-chapter" href="#38">38个考点与知识点对应总表</a>
+</div>
+<div class="toc-group">
+<a class="toc-chapter" href="#0110">第一部分 旧民主主义革命时期（考点01—10）</a>
+<div class="toc-sections">
+<a class="toc-section" href="#01">考点01 鸦片战争是中国近代史的开端</a>
+<a class="toc-section" href="#02-">考点02 资本-帝国主义列强入侵中国的影响</a>
+<a class="toc-section" href="#03">考点03 近代中国的社会性质</a>
+<a class="toc-section" href="#04">考点04 近代中国的两大历史任务及其相互关系</a>
+<a class="toc-section" href="#05">考点05 近代反侵略战争失败的根本原因和教训</a>
+<a class="toc-section" href="#06">考点06 近代中国的三种政治力量对国家出路的探索历程及结局</a>
+<a class="toc-section" href="#07">考点07 太平天国农民战争的性质和失败原因、教训</a>
+<a class="toc-section" href="#08">考点08 洋务运动的性质、内容和失败原因、教训</a>
+<a class="toc-section" href="#09">考点09 戊戌维新运动的性质、内容、失败原因、教训</a>
+<a class="toc-section" href="#10">考点10 辛亥革命爆发的原因、过程、纲领、人物、意义、失败原因、教训</a>
+</div>
+</div>
+<div class="toc-group">
+<a class="toc-chapter" href="#1127">第二部分 新民主主义革命时期（考点11—27）</a>
+<div class="toc-sections">
+<a class="toc-section" href="#11">考点11 新民主主义革命的历史背景、特点、开端</a>
+<a class="toc-section" href="#12">考点12 新文化运动</a>
+<a class="toc-section" href="#13">考点13 五四运动及其精神内核</a>
+<a class="toc-section" href="#14">考点14 中国共产党的成立及其意义</a>
+<a class="toc-section" href="#15">考点15 先进分子选择马克思主义的原因和过程</a>
+<a class="toc-section" href="#16">考点16 大革命的意义、失败原因、经验教训</a>
+<a class="toc-section" href="#17">考点17 遵义会议的内容、历史意义及经验</a>
+<a class="toc-section" href="#18">考点18 长征胜利的意义及长征精神</a>
+<a class="toc-section" href="#19">考点19 中华民族抗日战争的性质以及抗日民族统一战线建立的意义</a>
+<a class="toc-section" href="#20">考点20 国民党的正面战场，战争的三个阶段、地位与作用</a>
+<a class="toc-section" href="#21">考点21 中国共产党在抗日战争中路线、方针、地位与作用</a>
+<a class="toc-section" href="#22">考点22 中国共产党是抗日战争的“中流砥柱”</a>
+<a class="toc-section" href="#23">考点23 抗战胜利的标志、历史意义、原因、经验</a>
+<a class="toc-section" href="#24">考点24 重庆谈判、“五四指示”、中国土地法大纲</a>
+<a class="toc-section" href="#25">考点25 中国共产党成立在新民主主义革命时期的土地政策演变历程及意义</a>
+<a class="toc-section" href="#26">考点26 中国共产党成立以来不同时期的统一战线政策及其影响</a>
+<a class="toc-section" href="#27">考点27 新民主主义革命取得胜利的原因、基本经验和意义</a>
+</div>
+</div>
+<div class="toc-group">
+<a class="toc-chapter" href="#2832">第三部分 社会主义革命和建设时期（考点28—32）</a>
+<div class="toc-sections">
+<a class="toc-section" href="#28">考点28 新中国成立的历史意义</a>
+<a class="toc-section" href="#29">考点29 新民主主义社会的性质</a>
+<a class="toc-section" href="#30">考点30 过渡时期总路线内涵、性质、意义、历史必然性</a>
+<a class="toc-section" href="#31">考点31 社会主义制度在中国确立的历程、标志、意义</a>
+<a class="toc-section" href="#32">考点32 建立独立的比较完整的工业体系和国民经济体系的重大意义</a>
+</div>
+</div>
+<div class="toc-group">
+<a class="toc-chapter" href="#3338">第四部分 改革开放与新时代（考点33—38）</a>
+<div class="toc-sections">
+<a class="toc-section" href="#33">考点33 党的十一届三中全会的内容及历史意义</a>
+<a class="toc-section" href="#34">考点34 改革开放全面展开与邓小平南方谈话</a>
+<a class="toc-section" href="#35">考点35 习近平新时代中国特色社会主义思想的历史地位</a>
+<a class="toc-section" href="#36">考点36 “两个确立”的基本内容</a>
+<a class="toc-section" href="#37">考点37 “走在前列的广东实践”之粤港澳大湾区建设</a>
+<a class="toc-section" href="#38_1">考点38 《中共中央关于党的百年奋斗重大成就和历史经验的决议》</a>
+</div>
+</div>
+<div class="toc-group">
+<a class="toc-chapter" href="#_5">附录 课后习题对应考点索引</a>
+</div>
+  </nav>
+  <div class="sidebar-note">每个考点下设 Kxx-y 编号知识点；完整版保留教材37道课后习题及详解。</div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<main class="main" id="top">
+  <header class="hero">
+    <p class="eyebrow">高校思想政治理论课复习用书</p>
+    <h1 class="hero-title">中国近现代史纲要<br>复习资料 · 精简版</h1>
+    <p class="hero-sub">38个复习考点与知识点一一对应 · 考点知识完整覆盖</p>
+    <div class="hero-meta">
+      <span>38个考点</span>
+      <span>K编号知识点</span>
+      <span>考点总表 · 课后习题索引</span>
+    </div>
+  </header>
+  <article class="content" id="content">
+<h1 id="_1">使用说明</h1>
+<p>本版为《中国近代史纲要复习资料》的精简版，按照《2026—2027第一学期〈中国近现代史纲要〉课程复习大纲》38个考点编排，做到考点与知识点一一对应，并保留每个考点的完整知识内容。</p>
+<h2 id="_2">编排方式</h2>
+<ul>
+<li><strong>考点编号</strong>：考点01至考点38与复习大纲38个考点顺序完全一致，标题保留复习大纲的考点表述。</li>
+<li><strong>知识点编号</strong>：每个考点下设若干以 K 开头的知识点，如 K01-1、K01-2，便于快速定位和记忆。</li>
+<li><strong>对应总表</strong>：正文前设“38个考点与知识点对应总表”，列出每个考点对应的知识点编号和核心关键词，可作为考前检查清单。</li>
+<li><strong>正文结构</strong>：每个考点先给“对应知识点”，再给“速记”，最后给“常见设问”；知识点用要点式短句呈现，关键概念和结论加粗。</li>
+</ul>
+<h2 id="_3">使用建议</h2>
+<p>第一轮按考点顺序通读，确认每个 K 知识点都能理解；第二轮只看“对应总表”，尝试回忆每个考点的知识点编号和关键词；第三轮用“常见设问”自测，能够独立说出答题框架后再回看原文。</p>
+<h2 id="_4">与完整版的关系</h2>
+<p>精简版覆盖复习范围全部38个考点和完整知识要点，不删减考点内容。教材“学习思考”37道课后习题及详解、大事年表、重要会议与文件速查、易错表述汇总仍保存在完整版中；本版附录提供37道课后习题与考点的对应索引，便于回查完整版附录五。</p>
+<h1 id="38">38个考点与知识点对应总表</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>考点</th>
+<th>对应知识点</th>
+<th>核心关键词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>鸦片战争是中国近代史的开端</td>
+<td>K01-1～K01-4</td>
+<td>社会性质、主要矛盾、两大任务、革命性质</td>
+</tr>
+<tr>
+<td>02</td>
+<td>资本-帝国主义列强入侵中国的影响</td>
+<td>K02-1～K02-4</td>
+<td>侵略方式、深重灾难、客观刺激、落后总根源</td>
+</tr>
+<tr>
+<td>03</td>
+<td>近代中国的社会性质</td>
+<td>K03-1～K03-5</td>
+<td>半殖民地、半封建、六个特征、阶级关系、主要矛盾</td>
+</tr>
+<tr>
+<td>04</td>
+<td>近代中国的两大历史任务及其相互关系</td>
+<td>K04-1～K04-4</td>
+<td>民族独立、国家富强、前提关系、历史证明</td>
+</tr>
+<tr>
+<td>05</td>
+<td>近代反侵略战争失败的根本原因和教训</td>
+<td>K05-1～K05-4</td>
+<td>抗争、制度腐败、经济落后、四条教训</td>
+</tr>
+<tr>
+<td>06</td>
+<td>近代中国的三种政治力量对国家出路的探索历程及结局</td>
+<td>K06-1～K06-5</td>
+<td>农民阶级、洋务派、维新派、革命派、历史结论</td>
+</tr>
+<tr>
+<td>07</td>
+<td>太平天国农民战争的性质和失败原因、教训</td>
+<td>K07-1～K07-5</td>
+<td>旧式农民战争、两个纲领、失败原因、阶级局限</td>
+</tr>
+<tr>
+<td>08</td>
+<td>洋务运动的性质、内容和失败原因、教训</td>
+<td>K08-1～K08-5</td>
+<td>地主阶级自救、中体西用、军事民用企业、三性</td>
+</tr>
+<tr>
+<td>09</td>
+<td>戊戌维新运动的性质、内容、失败原因、教训</td>
+<td>K09-1～K09-6</td>
+<td>资产阶级改良、百日维新、论战、软弱妥协</td>
+</tr>
+<tr>
+<td>10</td>
+<td>辛亥革命爆发的原因、过程、纲领、人物、意义、失败原因、教训</td>
+<td>K10-1～K10-8</td>
+<td>三民主义、武昌起义、历史意义、软弱妥协</td>
+</tr>
+<tr>
+<td>11</td>
+<td>新民主主义革命的历史背景、特点、开端</td>
+<td>K11-1～K11-4</td>
+<td>时代背景、国内条件、四个特点、五四开端</td>
+</tr>
+<tr>
+<td>12</td>
+<td>新文化运动</td>
+<td>K12-1～K12-4</td>
+<td>民主科学、思想解放、马克思主义传播、局限</td>
+</tr>
+<tr>
+<td>13</td>
+<td>五四运动及其精神内核</td>
+<td>K13-1～K13-3</td>
+<td>巴黎和会、工人阶级、爱国进步民主科学</td>
+</tr>
+<tr>
+<td>14</td>
+<td>中国共产党的成立及其意义</td>
+<td>K14-1～K14-4</td>
+<td>建党条件、中共一大、三个深刻改变、建党精神</td>
+</tr>
+<tr>
+<td>15</td>
+<td>先进分子选择马克思主义的原因和过程</td>
+<td>K15-1～K15-3</td>
+<td>旧路失败、十月革命、比较选择、与工人结合</td>
+</tr>
+<tr>
+<td>16</td>
+<td>大革命的意义、失败原因、经验教训</td>
+<td>K16-1～K16-4</td>
+<td>国共合作、五卅北伐、右倾错误、领导权与武装</td>
+</tr>
+<tr>
+<td>17</td>
+<td>遵义会议的内容、历史意义及经验</td>
+<td>K17-1～K17-4</td>
+<td>军事组织问题、生死攸关、独立自主、民主集中制</td>
+</tr>
+<tr>
+<td>18</td>
+<td>长征胜利的意义及长征精神</td>
+<td>K18-1～K18-4</td>
+<td>战略转移、转危为安、五个方面、走好新长征</td>
+</tr>
+<tr>
+<td>19</td>
+<td>中华民族抗日战争的性质以及抗日民族统一战线建立的意义</td>
+<td>K19-1～K19-4</td>
+<td>民族解放战争、统一战线、全民族动员、策略方针</td>
+</tr>
+<tr>
+<td>20</td>
+<td>国民党的正面战场，战争的三个阶段、地位与作用</td>
+<td>K20-1～K20-4</td>
+<td>防御相持反攻、台儿庄、片面抗战、全面评价</td>
+</tr>
+<tr>
+<td>21</td>
+<td>中国共产党在抗日战争中路线、方针、地位与作用</td>
+<td>K21-1～K21-6</td>
+<td>全面抗战、持久战、敌后战场、根据地建设</td>
+</tr>
+<tr>
+<td>22</td>
+<td>中国共产党是抗日战争的“中流砥柱”</td>
+<td>K22-1～K22-6</td>
+<td>倡导统一战线、战略指导、敌后战场、根据地、党的建设</td>
+</tr>
+<tr>
+<td>23</td>
+<td>抗战胜利的标志、历史意义、原因、经验</td>
+<td>K23-1～K23-4</td>
+<td>日本投降、历史转折、中流砥柱、全民族抗战</td>
+</tr>
+<tr>
+<td>24</td>
+<td>重庆谈判、“五四指示”、中国土地法大纲</td>
+<td>K24-1～K24-4</td>
+<td>双十协定、耕者有其田、土地改革、解放战争</td>
+</tr>
+<tr>
+<td>25</td>
+<td>中国共产党成立在新民主主义革命时期的土地政策演变历程及意义</td>
+<td>K25-1～K25-4</td>
+<td>土地革命路线、减租减息、耕者有其田、农民主力军</td>
+</tr>
+<tr>
+<td>26</td>
+<td>中国共产党成立以来不同时期的统一战线政策及其影响</td>
+<td>K26-1～K26-6</td>
+<td>革命统一战线、工农民主、抗日民族、人民民主、爱国统一战线</td>
+</tr>
+<tr>
+<td>27</td>
+<td>新民主主义革命取得胜利的原因、基本经验和意义</td>
+<td>K27-1～K27-3</td>
+<td>三大法宝、人民民主专政、民族独立、世界影响</td>
+</tr>
+<tr>
+<td>28</td>
+<td>新中国成立的历史意义</td>
+<td>K28-1～K28-3</td>
+<td>人民站起来、伟大飞跃、根本社会条件、巩固政权</td>
+</tr>
+<tr>
+<td>29</td>
+<td>新民主主义社会的性质</td>
+<td>K29-1～K29-4</td>
+<td>过渡性社会、五种经济成分、国营经济领导、人民民主专政</td>
+</tr>
+<tr>
+<td>30</td>
+<td>过渡时期总路线内涵、性质、意义、历史必然性</td>
+<td>K30-1～K30-4</td>
+<td>一化三改、一体两翼、同时并举、工业化</td>
+</tr>
+<tr>
+<td>31</td>
+<td>社会主义制度在中国确立的历程、标志、意义</td>
+<td>K31-1～K31-4</td>
+<td>三大改造、1956年、根本政治制度、深刻社会变革</td>
+</tr>
+<tr>
+<td>32</td>
+<td>建立独立的比较完整的工业体系和国民经济体系的重大意义</td>
+<td>K32-1～K32-3</td>
+<td>从无到有、经济独立、物质技术基础、抵御风险</td>
+</tr>
+<tr>
+<td>33</td>
+<td>党的十一届三中全会的内容及历史意义</td>
+<td>K33-1～K33-4</td>
+<td>真理标准、工作重心转移、改革开放、伟大转折</td>
+</tr>
+<tr>
+<td>34</td>
+<td>改革开放全面展开与邓小平南方谈话</td>
+<td>K34-1～K34-4</td>
+<td>农村改革、经济特区、南方谈话、社会主义市场经济</td>
+</tr>
+<tr>
+<td>35</td>
+<td>习近平新时代中国特色社会主义思想的历史地位</td>
+<td>K35-1～K35-4</td>
+<td>两个结合、三大时代课题、当代中国马克思主义、行动指南</td>
+</tr>
+<tr>
+<td>36</td>
+<td>“两个确立”的基本内容</td>
+<td>K36-1～K36-3</td>
+<td>核心地位、指导地位、决定性意义、两个维护</td>
+</tr>
+<tr>
+<td>37</td>
+<td>“走在前列的广东实践”之粤港澳大湾区建设</td>
+<td>K37-1～K37-6</td>
+<td>规划纲要、五大战略定位、重大平台、硬联通软联通、三个地</td>
+</tr>
+<tr>
+<td>38</td>
+<td>《中共中央关于党的百年奋斗重大成就和历史经验的决议》</td>
+<td>K38-1～K38-4</td>
+<td>第三个历史决议、两个确立、十个坚持、二十大思想基础</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="0110">第一部分 旧民主主义革命时期（考点01—10）</h1>
+<h2 id="01">考点01 鸦片战争是中国近代史的开端</h2>
+<ul>
+<li><strong>K01-1 战争背景与经过</strong>：鸦片战争前中国处于封建社会晚期，政治腐败、自然经济占主导、土地兼并严重；英国完成工业革命，急需打开中国市场。英国对华贸易长期入超，转而走私鸦片；1839年6月林则徐虎门销烟。<strong>1840年6月英国发动鸦片战争</strong>，中国战败，1842年8月签订《南京条约》，此后又签订《虎门条约》《望厦条约》《黄埔条约》等。</li>
+<li><strong>K01-2 社会性质变化</strong>：战前中国是封建社会；战后列强破坏中国领土、关税、司法等主权，中国逐步沦为<strong>半殖民地半封建社会</strong>。</li>
+<li><strong>K01-3 主要矛盾与历史任务</strong>：主要矛盾变为<strong>帝国主义和中华民族的矛盾、封建主义和人民大众的矛盾</strong>，前者是最主要矛盾；由此决定两大历史任务：争取民族独立、人民解放，实现国家富强、人民幸福。</li>
+<li><strong>K01-4 革命性质变化</strong>：中国人民开始进行<strong>反帝反封建的资产阶级民主革命</strong>，中国历史进入旧民主主义革命时期。</li>
+</ul>
+<p><strong>速记</strong>：社会性质变→主要矛盾变→革命任务变→革命性质变，故鸦片战争是中国近代史起点。</p>
+<p><strong>常见设问</strong>：为什么说鸦片战争是中国近代史的起点？《南京条约》等不平等条约破坏了中国哪些主权？</p>
+<h2 id="02-">考点02 资本-帝国主义列强入侵中国的影响</h2>
+<ul>
+<li><strong>K02-1 侵略方式</strong>：军事侵略（发动战争、屠杀人民、割占领土、勒索赔款、划分势力范围、设租界和驻兵）；政治控制（控制内政外交、领事裁判权、把持海关、扶植代理人）；经济掠夺（控制通商口岸、剥夺关税自主权、商品倾销和资本输出、操纵经济命脉）；文化渗透（利用宗教、办报刊学校、宣扬“种族优劣论”“黄祸论”）。</li>
+<li><strong>K02-2 深重灾难</strong>：列强侵略破坏中国主权和领土完整，控制中国政治经济命脉，掠夺财富，压制民族工业，使中国逐步沦为半殖民地半封建社会，人民日益贫困。<strong>侵略是中国近代贫穷落后的总根源</strong>。</li>
+<li><strong>K02-3 客观刺激作用</strong>：外国商品输入破坏自然经济基础，促进城乡商品经济发展；破产农民和手工业者成为产业工人来源；一部分官僚、买办、地主、商人投资新式工业，中国产生资本主义生产关系和民族资产阶级，工人阶级随之成长。</li>
+<li><strong>K02-4 双重影响与历史结论</strong>：列强侵略中国是为把中国变成商品市场、原料产地和投资场所，绝不允许中国成为独立的资本主义国家；民族资本主义发展缓慢、力量软弱。必须首先通过反帝反封建革命争得民族独立和人民解放，才能为国家富强创造前提。</li>
+</ul>
+<p><strong>速记</strong>：侵略方式“军、政、经、文”；影响“灾难为主、客观刺激、总根源在侵略”。</p>
+<p><strong>常见设问</strong>：资本-帝国主义入侵给中国带来了什么？为什么说侵略是中国近代落后的总根源？</p>
+<h2 id="03">考点03 近代中国的社会性质</h2>
+<ul>
+<li><strong>K03-1 半殖民地</strong>：中国形式上仍保持独立国家和政府的名义，实际上丧失了完整主权，在相当程度上受列强控制。</li>
+<li><strong>K03-2 半封建</strong>：自然经济开始解体，资本主义生产关系产生，但封建土地所有制仍在农村占优势，民族资本主义发展缓慢。中国既不是完全的封建社会，也不是独立的资本主义社会。</li>
+<li><strong>K03-3 六个基本特征</strong>：列强控制中国财政经济命脉和政治；封建势力同外国侵略势力勾结；封建地主土地所有制仍占优势；民族资本主义有发展但力量弱小；经济政治文化发展极不平衡；人民受帝国主义和封建主义双重压迫。</li>
+<li><strong>K03-4 阶级关系变动</strong>：工人阶级先于中国资产阶级产生，身受三重压迫，是近代中国最革命的阶级；农民阶级是民主革命主力军；民族资产阶级具有革命性和妥协性的两面性。</li>
+<li><strong>K03-5 主要矛盾</strong>：帝国主义和中华民族的矛盾、封建主义和人民大众的矛盾，其中<strong>帝国主义和中华民族的矛盾是最主要的矛盾</strong>。</li>
+</ul>
+<p><strong>速记</strong>：半殖民地讲主权，半封建讲经济；两对矛盾、两大任务；工人阶级最革命、农民主力军、民族资产阶级两面性。</p>
+<p><strong>常见设问</strong>：为什么说近代中国是半殖民地半封建社会？近代中国社会的主要矛盾是什么？</p>
+<h2 id="04">考点04 近代中国的两大历史任务及其相互关系</h2>
+<ul>
+<li><strong>K04-1 两大历史任务</strong>：一是<strong>争取民族独立、人民解放</strong>；二是<strong>实现国家富强、人民幸福</strong>。</li>
+<li><strong>K04-2 相互关系</strong>：前一个任务为后一个任务<strong>扫清障碍、创造必要前提</strong>；两者相互区别又紧密联系，不能相互替代。</li>
+<li><strong>K04-3 决定因素</strong>：近代中国半殖民地半封建社会的主要矛盾，决定了必须首先进行反帝反封建的民主革命，推翻帝国主义、封建主义联合统治的社会制度。</li>
+<li><strong>K04-4 历史证明</strong>：农民阶级、地主阶级洋务派、资产阶级维新派和革命派先后探索国家出路，均未改变中国半殖民地半封建社会性质；只有中国共产党领导人民完成民族独立、人民解放，才能为实现国家富强、人民幸福开辟道路。</li>
+</ul>
+<p><strong>速记</strong>：先独立解放、后富强幸福；前者是后者的前提，反帝反封建是首要任务。</p>
+<p><strong>常见设问</strong>：近代中国两大历史任务是什么？二者是什么关系？</p>
+<h2 id="05">考点05 近代反侵略战争失败的根本原因和教训</h2>
+<ul>
+<li><strong>K05-1 反侵略斗争</strong>：人民群众是主体力量，三元里抗英、太平天国抗击洋枪队、台湾人民反割台、义和团抗击八国联军；爱国官兵关天培、陈化成、左宗棠、冯子材、邓世昌等英勇斗争。义和团运动粉碎了列强瓜分中国的图谋，但存在笼统排外、迷信、组织分散和受清政府利用等局限。</li>
+<li><strong>K05-2 根本原因</strong>：<strong>社会制度腐败、经济技术落后</strong>。其中，<strong>社会制度的腐败是更根本的原因</strong>。</li>
+<li><strong>K05-3 具体表现</strong>：清政府封建专制腐朽，政治黑暗、官员贪污、军队战斗力低下；对内镇压人民、对外妥协投降，不敢发动人民群众；工业基础薄弱，武器装备和军事技术落后。</li>
+<li><strong>K05-4 历史教训</strong>：第一，<strong>落后就要挨打</strong>，必须发展生产力、增强综合国力；第二，必须推翻腐败的封建制度，争得民族独立和人民解放；第三，<strong>人民群众是反侵略战争胜利的力量源泉</strong>，必须发动和组织群众；第四，反帝反封建斗争必须有先进阶级及其政党的领导和科学理论指导，旧式农民战争和封建官僚自强运动都不能完成这一任务。</li>
+</ul>
+<p><strong>速记</strong>：根本原因“制度腐败＋经济落后”，制度腐败更根本；教训“发展、革命、群众、领导”。</p>
+<p><strong>常见设问</strong>：近代反侵略战争失败的根本原因是什么？有哪些历史教训？</p>
+<h2 id="06">考点06 近代中国的三种政治力量对国家出路的探索历程及结局</h2>
+<ul>
+<li><strong>K06-1 农民阶级</strong>：发动太平天国运动，是反封建反侵略的旧式农民战争，因农民阶级局限性、领导集团腐败分裂、战略失误等失败。</li>
+<li><strong>K06-2 地主阶级洋务派</strong>：开展洋务运动，是地主阶级自救运动，指导思想“中体西用”，只学技术不改制度，甲午战争中北洋海军全军覆没宣告失败。</li>
+<li><strong>K06-3 资产阶级维新派</strong>：发动戊戌维新，是自上而下的资产阶级改良运动，脱离群众、依靠无实权皇帝，被封建守旧势力镇压。</li>
+<li><strong>K06-4 资产阶级革命派</strong>：发动辛亥革命，推翻清王朝和君主专制制度，建立中华民国，但未能改变中国半殖民地半封建社会性质。</li>
+<li><strong>K06-5 历史结论</strong>：不触动封建根基的自强运动和改良主义、旧式农民战争、资产阶级革命派领导的革命及照搬西方资本主义的其他方案，都不能完成反帝反封建任务；历史呼唤新的阶级、新的政党和新的理论。</li>
+</ul>
+<p><strong>速记</strong>：农民—太平天国；地主—洋务运动；资产阶级—维新变法、辛亥革命；结局均未改变社会性质。</p>
+<p><strong>常见设问</strong>：近代中国不同阶级、不同政治力量如何探索国家出路？为什么都失败了？</p>
+<h2 id="07">考点07 太平天国农民战争的性质和失败原因、教训</h2>
+<ul>
+<li><strong>K07-1 性质</strong>：太平天国运动是中国近代史上规模巨大的<strong>反封建反侵略的农民战争</strong>，是中国旧式农民战争的最高峰，仍属于旧式农民战争范畴。</li>
+<li><strong>K07-2 发展与纲领</strong>：1851年1月金田起义，1853年定都天京。《天朝田亩制度》以“凡天下田，天下人同耕”为原则，按人口平均分配土地，是农民战争史上最完整的土地纲领，但有绝对平均主义色彩，未能真正实行；《资政新篇》是洪仁玕提出的发展资本主义方案，具有进步意义，但缺乏实施条件。</li>
+<li><strong>K07-3 历史意义</strong>：沉重打击清王朝封建统治；冲击儒家正统权威；有力打击外国侵略势力；在亚洲民族解放运动中占有重要地位。</li>
+<li><strong>K07-4 失败原因</strong>：农民阶级不是新的生产力和生产关系的代表，无法克服小生产者固有阶级局限性，缺乏科学理论指导和先进阶级领导；领导集团后期腐败、争权夺利，天京事变严重削弱力量；军事战略失误；拜上帝教不能正确指导斗争；不能正确对待儒学，对西方侵略者缺乏理性认识。</li>
+<li><strong>K07-5 历史教训</strong>：在半殖民地半封建的中国，农民具有伟大革命潜力，是民主革命主力军，但自身不能担负起领导反帝反封建斗争取得胜利的重任，单纯的农民战争不能完成民族独立和人民解放的历史任务。</li>
+</ul>
+<p><strong>速记</strong>：性质“旧式农民战争最高峰”；根本原因“农民阶级局限性”；教训“主力军但不能独立领导”。</p>
+<p><strong>常见设问</strong>：如何认识太平天国农民战争的性质、意义、失败原因和教训？</p>
+<h2 id="08">考点08 洋务运动的性质、内容和失败原因、教训</h2>
+<ul>
+<li><strong>K08-1 性质与指导思想</strong>：洋务运动是19世纪60年代至90年代，奕䜣、曾国藩、李鸿章、左宗棠、张之洞等地主阶级洋务派为维护清王朝统治发起的<strong>地主阶级自救运动</strong>；指导思想是“中学为体，西学为用”，只学西方技术、不改封建制度。</li>
+<li><strong>K08-2 主要内容</strong>：兴办近代军用工业（安庆军械所、江南制造总局、福州船政局、天津机器局、湖北枪炮厂）；兴办近代民用企业（轮船招商局、开平矿务局、天津电报局、上海机器织布局，多官督商办）；建立新式海陆军（北洋水师是海军主力）；创办新式学堂、派遣留学生。</li>
+<li><strong>K08-3 历史作用</strong>：引进西方先进技术，创办中国第一批近代企业，客观上刺激民族资本主义产生和发展；培养近代科技外交人才，开阔眼界；冲击传统重本抑末观念，有利于社会风气改变。</li>
+<li><strong>K08-4 失败原因</strong>：<strong>封建性</strong>——以维护封建统治为目的，只学技术不改制度；<strong>依赖性</strong>——企图依靠外国实现自强求富，处处受制于人；<strong>腐朽性</strong>——企业实行封建衙门式管理，经营腐败、效率低下。甲午战争中北洋海军全军覆没，标志洋务运动失败。</li>
+<li><strong>K08-5 历史教训</strong>：不触动封建制度的单纯技术引进不能使中国走上独立富强道路；中国实现现代化必须推翻帝国主义和封建主义统治，争取民族独立和人民解放。</li>
+</ul>
+<p><strong>速记</strong>：性质“地主阶级自救”；内容“军企、民企、海陆军、学堂留学生”；失败“封建性、依赖性、腐朽性”。</p>
+<p><strong>常见设问</strong>：洋务运动的性质、主要内容是什么？为什么失败？有何教训？</p>
+<h2 id="09">考点09 戊戌维新运动的性质、内容、失败原因、教训</h2>
+<ul>
+<li><strong>K09-1 性质</strong>：戊戌维新运动是资产阶级维新派领导的<strong>爱国救亡运动、资产阶级性质的政治改良运动和思想启蒙运动</strong>。</li>
+<li><strong>K09-2 兴起与论战</strong>：甲午战争后民族危机空前严重，民族资本主义初步发展。1895年康有为联合1300多名举人发起公车上书。康有为著《新学伪经考》《孔子改制考》，梁启超发表《变法通议》，谭嗣同著《仁学》，严复译《天演论》。维新派与守旧派围绕<strong>要不要变法、要不要兴民权设议院实行君主立宪、要不要废八股改科举兴西学</strong>展开论战，是资产阶级思想与封建主义思想的第一次正面交锋。</li>
+<li><strong>K09-3 百日维新内容</strong>：1898年6月11日光绪帝颁布“明定国是”诏书，开始百日维新，共103天。维新派在政治、经济、文化教育等方面提出改革措施，但未触动封建制度根本，没有掌握实权和军队；9月慈禧太后发动戊戌政变，维新运动失败。</li>
+<li><strong>K09-4 历史意义</strong>：激发人民爱国思想和民族意识；冲击封建制度，传播资产阶级民主思想；促进思想解放和中国人民觉醒。</li>
+<li><strong>K09-5 失败原因</strong>：客观上封建守旧势力强大；主观上维新派力量弱小、具有软弱性和妥协性：不敢否定封建主义，对帝国主义抱有幻想，惧怕和脱离人民群众，没有掌握军队，只把希望寄托在无实权的光绪皇帝身上。</li>
+<li><strong>K09-6 历史教训</strong>：在半殖民地半封建的旧中国，企图通过统治者自上而下的改良道路根本行不通，必须用革命手段推翻帝国主义、封建主义联合统治的社会制度。</li>
+</ul>
+<p><strong>速记</strong>：性质“爱国救亡＋政治改良＋思想启蒙”；失败“守旧强大＋维新派软弱妥协”；教训“改良行不通，必须革命”。</p>
+<p><strong>常见设问</strong>：如何认识戊戌维新运动的性质、意义、失败原因和教训？</p>
+<h2 id="10">考点10 辛亥革命爆发的原因、过程、纲领、人物、意义、失败原因、教训</h2>
+<ul>
+<li><strong>K10-1 爆发原因</strong>：20世纪初民族危机加深，清政府成为“洋人的朝廷”，社会矛盾激化；清末“新政”“预备立宪”未触动封建制度根本，暴露欺骗性；民族资本主义初步发展，资产阶级革命派力量壮大；兴中会、同盟会等革命团体政党成立并传播民主革命思想。</li>
+<li><strong>K10-2 主要过程</strong>：1894年孙中山创立兴中会→1905年成立中国同盟会→1911年10月10日武昌起义→1912年1月1日中华民国临时政府成立→1912年2月12日清帝退位→1912年3月袁世凯窃取革命果实。</li>
+<li><strong>K10-3 政治纲领</strong>：同盟会纲领“驱除鞑虏，恢复中华，创立民国，平均地权”；1905年孙中山在《民报》发刊词中概括为<strong>民族主义、民权主义、民生主义</strong>。民族主义要求推翻清政府、建立独立国家，但没有明确提出反帝；民权主义要求建立资产阶级民主共和国，但未保障劳动群众权利；民生主义即“平均地权”，未正面触及封建土地所有制。三民主义是比较完整明确的资产阶级民主革命纲领，同时具有不彻底性。</li>
+<li><strong>K10-4 主要人物</strong>：孙中山是民主革命先行者，提出三民主义、领导辛亥革命；黄兴是同盟会重要领导人，指挥黄花岗起义；宋教仁是同盟会重要领导人；章炳麟发表《驳康有为论革命书》；邹容撰写《革命军》；陈天华撰写《警世钟》《猛回头》；袁世凯是北洋军阀首领，窃取革命果实。</li>
+<li><strong>K10-5 革命与改良论战</strong>：1905—1907年，革命派以《民报》为主要阵地、改良派以《新民丛报》为主要阵地，围绕要不要以革命手段推翻清王朝、要不要推翻帝制实行共和、要不要进行社会革命展开论战；划清了革命与改良界限，传播民主革命思想，但暴露革命派不敢正面反帝、轻视群众、对土地问题不彻底的弱点。</li>
+<li><strong>K10-6 历史意义</strong>：推翻清王朝统治，结束统治中国几千年的君主专制制度，建立中华民国；极大促进中华民族思想解放，传播民主共和理念；打开中国进步潮流闸门，推动社会变革；打击帝国主义在华势力，推动亚洲民族解放运动；为后来中国共产党领导的革命事业提供经验和条件。</li>
+<li><strong>K10-7 失败原因</strong>：客观上帝国主义和封建主义力量强大，袁世凯掌握北洋军权；主观上民族资产阶级具有软弱性和妥协性：没有提出彻底的反帝反封建纲领，不能充分发动和依靠人民群众特别是农民，不能建立坚强的革命政党，没有建立和掌握自己的革命武装。</li>
+<li><strong>K10-8 历史教训</strong>：辛亥革命没有改变中国半殖民地半封建社会性质，没有改变中国人民悲惨境遇，没有完成民族独立、人民解放任务；资产阶级共和国的方案不能救中国，中国民族资产阶级不能领导中国民主革命取得胜利，必须由新的阶级及其政党领导、以新的思想理论为指导、走新的革命道路。</li>
+</ul>
+<p><strong>速记</strong>：原因“危机＋新政＋阶级＋政党”；过程“兴中会→同盟会→武昌起义→民国成立→清帝退位→袁世凯窃权”；纲领“三民主义”；失败“资产阶级软弱妥协”。</p>
+<p><strong>常见设问</strong>：辛亥革命为什么爆发？其纲领、主要人物、历史意义、失败原因和教训是什么？</p>
+<h1 id="1127">第二部分 新民主主义革命时期（考点11—27）</h1>
+<h2 id="11">考点11 新民主主义革命的历史背景、特点、开端</h2>
+<ul>
+<li><strong>K11-1 时代背景</strong>：1917年俄国十月革命开辟世界无产阶级社会主义革命新时代；中国仍处于半殖民地半封建社会，反帝反封建任务没有完成；中国工人阶级队伍壮大并登上政治舞台。</li>
+<li><strong>K11-2 国内条件</strong>：辛亥革命后北洋军阀统治黑暗，民族危机和社会矛盾加深；民族资本主义进一步发展；新文化运动促进思想解放；五四运动推动马克思主义传播及其同中国工人运动结合。</li>
+<li><strong>K11-3 基本特点</strong>：新民主主义革命是无产阶级领导的、人民大众的、反对帝国主义、封建主义和官僚资本主义的革命；以马克思列宁主义为指导；革命前途是经过新民主主义走向社会主义；群众基础广泛，属于世界无产阶级社会主义革命的一部分。</li>
+<li><strong>K11-4 伟大开端</strong>：1919年五四运动是中国新民主主义革命的开端；工人阶级登上政治舞台，马克思主义广泛传播并与工人运动结合，为中国共产党的成立作了思想上干部上的准备。</li>
+</ul>
+<p><strong>速记</strong>：时代“十月革命”；国内“工人阶级＋新文化＋五四”；特点“无产阶级领导、人民大众、反帝反封建反官僚资本、社会主义前途”；开端“五四运动”。</p>
+<p><strong>常见设问</strong>：新民主主义革命是在什么背景下产生的？有哪些特点？为什么说五四运动是新民主主义革命的开端？</p>
+<h2 id="12">考点12 新文化运动</h2>
+<ul>
+<li><strong>K12-1 兴起</strong>：1915年陈独秀创办《青年杂志》（后改名《新青年》），标志着新文化运动兴起。</li>
+<li><strong>K12-2 主要内容</strong>：以<strong>民主和科学</strong>为旗帜；提倡新道德、反对旧道德，提倡新文学、反对旧文学，提倡白话文。</li>
+<li><strong>K12-3 历史意义</strong>：是一次思想解放运动，沉重打击封建主义思想，为马克思主义在中国的传播创造了条件。</li>
+<li><strong>K12-4 历史局限</strong>：主要局限于思想文化领域，没有同群众运动相结合；对东西方文化存在绝对肯定或绝对否定的倾向。</li>
+</ul>
+<p><strong>速记</strong>：兴起“1915《青年杂志》”；旗帜“民主、科学”；意义“思想解放、为马克思主义传播创造条件”；局限“脱离群众、绝对化”。</p>
+<p><strong>常见设问</strong>：新文化运动的主要内容、历史意义和局限性是什么？</p>
+<h2 id="13">考点13 五四运动及其精神内核</h2>
+<ul>
+<li><strong>K13-1 爆发</strong>：1919年5月4日，直接导火线是巴黎和会上中国外交的失败；北京学生高呼“外争主权、内除国贼”等口号举行示威游行；6月运动中心由北京转到上海，工人阶级成为运动主力。</li>
+<li><strong>K13-2 历史意义</strong>：是一场彻底反帝反封建的伟大爱国革命运动；是中国旧民主主义革命走向新民主主义革命的转折点和新民主主义革命的开端；促进了马克思主义在中国的传播及其同中国工人运动的结合，为中国共产党的成立作了思想上干部上的准备。</li>
+<li><strong>K13-3 五四精神内核</strong>：以<strong>爱国、进步、民主、科学</strong>为主要内容，<strong>核心是爱国主义</strong>；五四运动还孕育了永久奋斗的伟大传统。</li>
+</ul>
+<p><strong>速记</strong>：导火线“巴黎和会”；过程“学生→工人、北京→上海”；意义“转折点、开端、两个结合、建党准备”；精神“爱国、进步、民主、科学，核心爱国”。</p>
+<p><strong>常见设问</strong>：五四运动爆发的原因、过程和意义是什么？五四精神的内涵和核心是什么？</p>
+<h2 id="14">考点14 中国共产党的成立及其意义</h2>
+<ul>
+<li><strong>K14-1 成立条件</strong>：马克思主义在中国的广泛传播，中国工人阶级队伍壮大和工人运动发展，各地共产党早期组织建立，共产国际的帮助。</li>
+<li><strong>K14-2 中共一大</strong>：1921年7月在上海召开，最后一天转移到浙江嘉兴南湖游船上举行；确定党的名称为“中国共产党”，通过党的第一个纲领，明确党的奋斗目标，选举产生党的领导机构。</li>
+<li><strong>K14-3 历史意义</strong>：中国共产党的成立是中国历史上<strong>开天辟地的大事变</strong>；深刻改变了近代以后中华民族发展的方向和进程，深刻改变了中国人民和中华民族的前途和命运，深刻改变了世界发展的趋势和格局；中国人民有了前进的主心骨，精神上由被动变为主动，中国革命面貌焕然一新。</li>
+<li><strong>K14-4 初心使命与建党精神</strong>：中国共产党一经成立，就把为中国人民谋幸福、为中华民族谋复兴确立为自己的初心使命；形成了坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民的伟大建党精神。</li>
+</ul>
+<p><strong>速记</strong>：一大“1921年7月、上海→嘉兴南湖”；意义“开天辟地、三个深刻改变、主心骨、面貌焕然一新”；初心“谋幸福、谋复兴”。</p>
+<p><strong>常见设问</strong>：中国共产党成立的条件是什么？为什么说中国共产党成立是“开天辟地的大事变”？</p>
+<h2 id="15">考点15 先进分子选择马克思主义的原因和过程</h2>
+<ul>
+<li><strong>K15-1 选择原因</strong>：近代以来各种救国方案失败，辛亥革命后北洋军阀统治黑暗，中国半殖民地半封建社会性质没有改变；十月革命给中国送来马克思列宁主义，提供了新的道路和榜样；马克思主义揭示了人类社会发展规律，是科学的世界观和方法论；中国工人阶级队伍壮大提供阶级基础；五四运动促进马克思主义传播及其同工人运动结合。</li>
+<li><strong>K15-2 选择过程</strong>：新文化运动解放思想、为马克思主义传播创造条件→十月革命后李大钊率先举起马克思主义旗帜→五四运动后马克思主义广泛传播，先进分子在同各种非马克思主义思潮的比较和论争中坚定信仰→早期马克思主义者到工人中宣传组织，推动马克思主义同工人运动相结合→1921年中国共产党成立，使选择马克思主义有了组织成果。</li>
+<li><strong>K15-3 历史结论</strong>：中国先进分子选择马克思主义是近代中国历史发展的必然结果；马克思主义一经同中国工人运动相结合，就产生了中国共产党，中国革命面貌焕然一新。</li>
+</ul>
+<p><strong>速记</strong>：原因“旧路失败、十月革命、马克思主义科学、工人阶级、五四推动”；过程“新文化→十月革命→五四→论争→与工人结合→建党”。</p>
+<p><strong>常见设问</strong>：中国先进分子为什么和怎样选择了马克思主义？</p>
+<h2 id="16">考点16 大革命的意义、失败原因、经验教训</h2>
+<ul>
+<li><strong>K16-1 国共合作与大革命的兴起</strong>：1923年中共三大决定共产党员以个人身份加入国民党；1924年国民党一大重新解释三民主义（新三民主义），事实上确认联俄、联共、扶助农工三大政策，第一次国共合作正式形成。1925年五卅运动掀起全国范围大革命高潮，省港大罢工坚持16个月；1926年7月北伐战争开始，工农群众积极支援。</li>
+<li><strong>K16-2 大革命的历史意义</strong>：沉重打击帝国主义和封建军阀的统治；锻炼了中国共产党和革命群众，提高了中国人民的觉悟和组织程度；初步提出了新民主主义革命的基本思想；为土地革命战争准备了条件和经验。</li>
+<li><strong>K16-3 失败原因</strong>：客观上反革命力量强大，资产阶级发生动摇，蒋介石、汪精卫集团先后叛变革命；主观上中国共产党处于幼年时期，缺乏政治经验和斗争经验，不善于把马克思主义基本原理同中国革命具体实际结合，以陈独秀为代表的右倾机会主义错误在党的领导机关中占了统治地位。</li>
+<li><strong>K16-4 经验教训</strong>：必须坚持马克思主义基本原理同中国具体实际相结合；必须坚持无产阶级在统一战线中的领导权，实行又团结又斗争的方针；必须坚持武装斗争，组建由党直接统率和指挥的军队；必须解决农民土地问题，发动农民参加革命；必须加强党的自身建设，坚持民主集中制。</li>
+</ul>
+<p><strong>速记</strong>：合作“三大→国民党一大、新三民主义、三大政策”；高潮“五卅、省港、北伐”；失败“右派叛变＋陈独秀右倾”；教训“结合实际、领导权、武装、土地、党建”。</p>
+<p><strong>常见设问</strong>：大革命的历史意义、失败原因和经验教训是什么？</p>
+<h2 id="17">考点17 遵义会议的内容、历史意义及经验</h2>
+<ul>
+<li><strong>K17-1 背景</strong>：王明“左”倾教条主义错误导致第五次反“围剿”失败，1934年10月中央红军被迫长征；长征初期严重受挫，党和红军面临生死存亡考验。</li>
+<li><strong>K17-2 会议内容</strong>：1935年1月15日至17日，中共中央在遵义召开政治局扩大会议，集中解决当时具有决定意义的<strong>军事和组织问题</strong>；增选毛泽东为中央政治局常委；会后常委分工由张闻天代替博古负总责，成立由毛泽东、周恩来、王稼祥组成的三人小组负责全军军事行动。</li>
+<li><strong>K17-3 历史意义</strong>：事实上确立了毛泽东在党中央和红军的领导地位；开始确立以毛泽东为主要代表的马克思主义正确路线在党中央的领导地位；开始形成以毛泽东同志为核心的第一代中央领导集体；在危急关头挽救了党、挽救了红军、挽救了中国革命，是党的历史上<strong>生死攸关的转折点</strong>；开启了中国共产党独立自主解决中国革命实际问题的新阶段。</li>
+<li><strong>K17-4 历史经验</strong>：坚持真理、修正错误，确立党中央的正确领导；创造性地制定和实施符合中国革命特点的战略策略；坚持独立自主，一切从中国实际出发；坚持民主集中制，维护党的团结统一。</li>
+</ul>
+<p><strong>速记</strong>：时间“1935年1月”；内容“军事和组织问题”；意义“三个确立、三个挽救、生死攸关转折点、独立自主新阶段”；经验“真理、自主、创造、团结”。</p>
+<p><strong>常见设问</strong>：遵义会议的主要内容、历史意义和基本经验是什么？</p>
+<h2 id="18">考点18 长征胜利的意义及长征精神</h2>
+<ul>
+<li><strong>K18-1 长征过程</strong>：1934年10月中央红军开始长征；遵义会议后四渡赤水、巧渡金沙江、强渡大渡河、飞夺泸定桥、翻雪山、过草地；1935年10月中央红军到达陕北；1936年10月红军三大主力会师，长征胜利结束。</li>
+<li><strong>K18-2 历史意义</strong>：保存了党和红军的骨干力量，使中国革命转危为安；宣传了中国共产党和红军的主张，播下了革命种子，扩大了党和红军影响；铸就了伟大长征精神；打开了中国革命新局面，为迎接全民族抗日战争准备了条件。</li>
+<li><strong>K18-3 长征精神</strong>：把全国人民和中华民族的根本利益看得高于一切，坚定革命的理想和信念；为了救国救民，不怕任何艰难险阻，不惜付出一切牺牲；坚持独立自主、实事求是，一切从实际出发；顾全大局、严守纪律、紧密团结；紧紧依靠人民群众，同人民群众生死相依、患难与共、艰苦奋斗。</li>
+<li><strong>K18-4 继承和发扬</strong>：坚定理想信念，坚持党的领导；发扬不怕困难、敢于斗争、善于斗争精神；坚持实事求是、独立自主；顾全大局、严守纪律、维护团结；坚持以人民为中心，走好新时代的长征路。</li>
+</ul>
+<p><strong>速记</strong>：过程“1934出发、1935到陕北、1936三大主力会师”；意义“转危为安、宣传播种、铸就精神、开创新局”；精神“利益、牺牲、自主、团结、群众”。</p>
+<p><strong>常见设问</strong>：长征胜利有什么意义？长征精神的内涵是什么？新时代如何继承和发扬长征精神？</p>
+<h2 id="19">考点19 中华民族抗日战争的性质以及抗日民族统一战线建立的意义</h2>
+<ul>
+<li><strong>K19-1 抗日战争性质</strong>：中国人民抗日战争是中华民族反抗日本帝国主义侵略的<strong>正义战争、民族解放战争</strong>，是世界反法西斯战争的重要组成部分；中国抗日战争从1931年九一八事变算起，是14年抗战，1937年七七事变后进入全民族抗战。</li>
+<li><strong>K19-2 统一战线形成过程</strong>：1935年中国共产党发表《八一宣言》，主张停止内战、一致抗日；12月瓦窑堡会议确定建立广泛的抗日民族统一战线；1936年12月促成西安事变和平解决；1937年9月国民党中央通讯社发表《中共中央为公布国共合作宣言》，蒋介石发表谈话承认共产党合法地位，以国共第二次合作为基础的抗日民族统一战线正式形成。</li>
+<li><strong>K19-3 统一战线建立的意义</strong>：使全国各党派、各民族、各阶级、各阶层和海外华侨聚集在抗战旗帜下，为全民族抗战提供政治保证和组织基础；促进国共两党合作和正面战场、敌后战场相互配合，为抗战胜利奠定重要基础。</li>
+<li><strong>K19-4 统一战线策略方针</strong>：坚持独立自主原则，实行又团结又斗争；策略总方针是<strong>发展进步势力、争取中间势力、孤立顽固势力</strong>；坚持抗战、团结、进步，反对妥协、分裂、倒退。</li>
+</ul>
+<p><strong>速记</strong>：性质“正义的民族解放战争、世界反法西斯重要组成部分、14年”；形成“八一宣言→瓦窑堡→西安事变→1937年9月”；意义“全民族动员、政治保证、两个战场配合”；策略“发展进步、争取中间、孤立顽固”。</p>
+<p><strong>常见设问</strong>：如何理解抗日战争的性质？抗日民族统一战线是怎样建立的？其建立有何意义？</p>
+<h2 id="20">考点20 国民党的正面战场，战争的三个阶段、地位与作用</h2>
+<ul>
+<li><strong>K20-1 抗日战争的三个阶段</strong>：抗日战争经过<strong>战略防御、战略相持、战略反攻</strong>三个阶段，其中<strong>战略相持阶段是最关键的阶段</strong>。战略防御阶段正面战场正规战是主要的，敌后游击战是辅助的；战略相持阶段敌后游击战争成为主要抗日作战方式。</li>
+<li><strong>K20-2 正面战场的抗战</strong>：战略防御阶段，国民党军队为主体的正面战场担负抗击日军战略进攻的主要任务，组织淞沪、忻口、徐州、武汉等会战，李宗仁等部取得台儿庄大捷；广大爱国官兵英勇作战，粉碎日军迅速灭亡中国的狂妄计划。</li>
+<li><strong>K20-3 片面抗战路线与消极方面</strong>：国民党实行片面抗战路线，不敢放手发动和武装民众，将希望单纯寄托于政府和正规军，战略上主要进行单纯阵地防御战，导致大片国土丧失；相持阶段到来后政策重点转向消极抗日、积极反共，1944年豫湘桂战役大溃败。</li>
+<li><strong>K20-4 全面评价</strong>：正面战场始终是中国抗日战争的重要组成部分，在战略防御阶段起了主要作用，牵制了大量日军，爱国官兵进行了英勇抵抗；同时必须看到国民党片面抗战路线和消极抗日、积极反共的错误，不能因错误否定正面战场爱国官兵的贡献。</li>
+</ul>
+<p><strong>速记</strong>：三阶段“防御、相持、反攻，相持最关键”；正面战场“防御阶段主要任务、台儿庄、爱国官兵”；错误“片面抗战、消极抗日积极反共、豫湘桂溃败”；评价“两点论”。</p>
+<p><strong>常见设问</strong>：抗日战争经历了哪三个阶段？怎样评价国民党正面战场的地位与作用？</p>
+<h2 id="21">考点21 中国共产党在抗日战争中路线、方针、地位与作用</h2>
+<ul>
+<li><strong>K21-1 全面抗战路线</strong>：中国共产党实行全面抗战路线，即动员全民族一切力量、争取抗战胜利的人民战争路线，与国民党片面抗战路线形成鲜明区别。</li>
+<li><strong>K21-2 持久战方针</strong>：1938年5月至6月，毛泽东发表《论持久战》，批驳“亡国论”“速胜论”，指出中日战争是持久战，将经过战略防御、战略相持、战略反攻三个阶段，战略相持阶段最关键；阐明兵民是胜利之本。</li>
+<li><strong>K21-3 敌后战场</strong>：八路军、新四军深入敌后，开展游击战争，建立抗日根据地；平型关大捷打破日军不可战胜的神话，百团大战沉重打击日军；战略相持阶段敌后游击战争成为主要抗日作战方式，敌后战场逐渐成为抗战重要战场。</li>
+<li><strong>K21-4 统一战线方针</strong>：坚持抗战、团结、进步，反对妥协、分裂、倒退；坚持独立自主原则，实行又团结又斗争；实行“发展进步势力、争取中间势力、孤立顽固势力”的策略总方针。</li>
+<li><strong>K21-5 抗日民主根据地建设</strong>：实行“三三制”政权；实行减租减息；开展大生产运动；开展延安整风运动；发展文化教育，建设新民主主义社会。</li>
+<li><strong>K21-6 党的自身建设与地位作用</strong>：延安整风使全党达到空前的团结和统一；中共七大确立毛泽东思想为党的指导思想；中国共产党是抗战的中流砥柱，为坚持抗战、夺取最后胜利作出决定性贡献。</li>
+</ul>
+<p><strong>速记</strong>：路线“全面抗战、人民战争”；方针“持久战、三阶段、相持最关键”；战场“敌后游击、根据地”；统战“独立自主、发展进步、争取中间、孤立顽固”；建设“三三制、减租减息、大生产、整风”；地位“中流砥柱”。</p>
+<p><strong>常见设问</strong>：中国共产党在抗日战争中实行了怎样的路线和方针？发挥了怎样的地位与作用？</p>
+<h2 id="22">考点22 中国共产党是抗日战争的“中流砥柱”</h2>
+<ul>
+<li><strong>K22-1 倡导并维护统一战线</strong>：中国共产党率先高举武装抗日旗帜，领导东北抗日武装斗争；倡导建立抗日民族统一战线，促成西安事变和平解决，推动国共第二次合作，为全民族抗战形成作出重大贡献。</li>
+<li><strong>K22-2 正确路线与战略指导</strong>：坚持全面抗战路线，提出和实施持久战的战略总方针及一整套人民战争的战略战术，批驳“亡国论”“速胜论”，为抗战胜利指明方向。</li>
+<li><strong>K22-3 开辟敌后战场</strong>：领导八路军、新四军等人民武装深入敌后，开展游击战争，建立抗日根据地；平型关大捷、百团大战等沉重打击日军，使敌后战场逐渐成为抗战重要战场。</li>
+<li><strong>K22-4 维护统一战线</strong>：坚持抗战、团结、进步的方针，实行“发展进步势力、争取中间势力、孤立顽固势力”策略总方针，维护和巩固抗日民族统一战线。</li>
+<li><strong>K22-5 根据地建设</strong>：实行“三三制”政权、减租减息、大生产运动、延安整风，建设新民主主义社会，为抗战胜利提供坚强后方和群众基础。</li>
+<li><strong>K22-6 自身建设与历史贡献</strong>：加强党的思想、组织、作风建设，中共七大确立毛泽东思想为党的指导思想；中国共产党领导人民军队对敌作战12.5万余次，消灭日伪军171.4万余人，其中日军52.7万余人，为抗战胜利作出彪炳史册的贡献。</li>
+</ul>
+<p><strong>速记</strong>：中流砥柱“统一战线、路线方针、敌后战场、维护统战、根据地建设、自身建设”；结论“中国共产党是抗战胜利的关键”。</p>
+<p><strong>常见设问</strong>：为什么说中国共产党是中国人民抗日战争的中流砥柱？</p>
+<h2 id="23">考点23 抗战胜利的标志、历史意义、原因、经验</h2>
+<ul>
+<li><strong>K23-1 胜利标志</strong>：1945年8月15日，日本宣布无条件投降；9月2日，日本签署投降书，中国人民抗日战争取得伟大胜利。</li>
+<li><strong>K23-2 历史意义</strong>：彻底粉碎日本军国主义殖民奴役中国的图谋，捍卫国家主权和领土完整，洗刷近代以来抗击外来侵略屡战屡败的民族耻辱；促进中华民族大团结，形成伟大抗战精神；对世界反法西斯战争胜利和维护世界和平产生巨大影响，中国国际地位提高，成为联合国安理会五个常任理事国之一；坚定中国人民追求民族独立、自由、解放的意志，为中国共产党领导人民赢得新民主主义革命胜利奠定重要基础，抗日战争是中华民族从深重危机走向伟大复兴的历史转折点。</li>
+<li><strong>K23-3 胜利原因</strong>：中国共产党发挥了中流砥柱作用；全民族抗战是胜利的重要法宝；世界反法西斯力量的同情和支持也是重要条件。</li>
+<li><strong>K23-4 胜利经验</strong>：坚持中国共产党的领导，发挥中流砥柱作用；坚持抗日民族统一战线，实现全民族抗战；坚持全面抗战路线，依靠人民群众；坚持持久战战略方针和人民战争的战略战术；争取世界反法西斯力量的同情和支持。</li>
+</ul>
+<p><strong>速记</strong>：标志“8·15宣布投降、9·2签署投降书”；意义“洗刷耻辱、民族团结、国际地位、历史转折”；原因“中流砥柱、全民族抗战、国际支持”；经验“党的领导、统一战线、人民、持久战、国际支持”。</p>
+<p><strong>常见设问</strong>：抗日战争胜利的标志、历史意义、原因和经验是什么？</p>
+<h2 id="24">考点24 重庆谈判、“五四指示”、中国土地法大纲</h2>
+<ul>
+<li><strong>K24-1 重庆谈判</strong>：抗日战争胜利后，中国共产党提出和平、民主、团结的方针；1945年8月至10月，毛泽东等赴重庆谈判，10月10日签订《双十协定》；1946年1月政治协商会议在重庆召开，通过有利于和平民主的政协协议。</li>
+<li><strong>K24-2 “五四指示”</strong>：1946年5月，中共中央发出《关于土地问题的指示》（五四指示），决定把减租减息政策改为<strong>没收地主土地分配给农民</strong>的政策。</li>
+<li><strong>K24-3 《中国土地法大纲》</strong>：1947年10月颁布，明确规定<strong>废除封建性及半封建性剥削的土地制度，实行耕者有其田的土地制度</strong>。</li>
+<li><strong>K24-4 意义</strong>：土地改革使亿万农民在政治上、经济上获得解放，激发农民革命和生产积极性，农民踊跃参军、支援前线，为解放战争胜利提供源源不断的人力物力支持。</li>
+</ul>
+<p><strong>速记</strong>：重庆“1945年8—10月、毛泽东赴渝、双十协定”；五四指示“1946年5月、减租减息→没收地主土地”；土地法大纲“1947年10月、废除封建土地制度、耕者有其田”。</p>
+<p><strong>常见设问</strong>：重庆谈判的经过和成果是什么？“五四指示”和《中国土地法大纲》的内容和意义是什么？</p>
+<h2 id="25">考点25 中国共产党成立在新民主主义革命时期的土地政策演变历程及意义</h2>
+<ul>
+<li><strong>K25-1 土地革命战争时期</strong>：依靠贫农、雇农，联合中农，限制富农，保护中小工商业者，消灭地主阶级；以乡为单位按人口平分土地，在原耕地基础上实行抽多补少、抽肥补瘦；农民分得土地归个人私有。作用：发动农民，巩固农村革命根据地。</li>
+<li><strong>K25-2 抗日战争时期</strong>：实行<strong>减租减息</strong>政策，减轻农民负担，同时保留地主土地所有权和债主债权，团结一切抗日力量，巩固抗日民族统一战线。</li>
+<li><strong>K25-3 解放战争时期</strong>：1946年《五四指示》将减租减息改为没收地主土地分配给农民；1947年《中国土地法大纲》废除封建性及半封建性剥削的土地制度，实行耕者有其田。作用：激发农民革命和生产积极性，支援解放战争。</li>
+<li><strong>K25-4 历史意义</strong>：土地政策的变化体现中国共产党根据社会主要矛盾和革命任务变化，始终代表广大农民根本利益，把马克思主义基本原理同中国农村实际相结合；新民主主义革命时期土地政策调动了广大农民革命和生产积极性，使农民成为反帝反封建的主力军，为巩固根据地、夺取革命胜利提供深厚群众基础。</li>
+</ul>
+<p><strong>速记</strong>：演变“土地革命→减租减息→耕者有其田”；土地革命路线“依靠贫雇农、联合中农、限制富农、保护中小工商业、消灭地主”；意义“农民主力军、根据地、统一战线、革命胜利”。</p>
+<p><strong>常见设问</strong>：新民主主义革命时期中国共产党土地政策经历了怎样的演变？有什么意义？</p>
+<h2 id="26">考点26 中国共产党成立以来不同时期的统一战线政策及其影响</h2>
+<ul>
+<li><strong>K26-1 国民革命时期</strong>：第一次国共合作，建立革命统一战线，反帝反封建、推翻北洋军阀统治；推动大革命兴起。</li>
+<li><strong>K26-2 土地革命战争时期</strong>：工农民主统一战线，以工农联盟为基础，开展土地革命、武装反抗国民党反动统治。</li>
+<li><strong>K26-3 抗日战争时期</strong>：抗日民族统一战线，以国共第二次合作为基础；策略总方针是发展进步势力、争取中间势力、孤立顽固势力；为全民族抗战提供政治保证和组织基础。</li>
+<li><strong>K26-4 解放战争时期</strong>：人民民主统一战线，团结工人、农民、城市小资产阶级、民族资产阶级和民主党派、无党派民主人士，孤立国民党反动派；为推翻国民党统治、建立新中国凝聚力量。</li>
+<li><strong>K26-5 新中国成立后与新时代</strong>：新中国成立后人民民主统一战线继续发展；新时代巩固和发展最广泛的爱国统一战线，铸牢中华民族共同体意识，为实现中华民族伟大复兴凝聚力量。</li>
+<li><strong>K26-6 历史影响</strong>：统一战线是中国共产党在中国革命中战胜敌人的重要法宝；最大限度地孤立和打击敌人，团结一切可以团结的力量，扩大党的群众基础，壮大人民革命力量，为革命、建设、改革事业凝聚强大合力。</li>
+</ul>
+<p><strong>速记</strong>：时期“国民革命—革命统一战线；土地革命—工农民主统一战线；抗战—抗日民族统一战线；解放战争—人民民主统一战线；新时代—爱国统一战线”；影响“重要法宝、团结力量、孤立敌人、群众基础”。</p>
+<p><strong>常见设问</strong>：中国共产党成立以来不同时期统一战线政策是怎样演变的？有何影响？</p>
+<h2 id="27">考点27 新民主主义革命取得胜利的原因、基本经验和意义</h2>
+<ul>
+<li><strong>K27-1 胜利原因</strong>：中国共产党的坚强领导；马克思主义中国化的理论指导，特别是毛泽东思想；广大人民群众的支持；国际无产阶级和进步力量的援助。</li>
+<li><strong>K27-2 基本经验</strong>：建立广泛的统一战线；坚持武装斗争；加强中国共产党的建设。统一战线和武装斗争是战胜敌人的两个基本武器，党的建设是掌握这两个武器进行英勇战斗的战士；中国革命胜利的基本经验集中到一点，就是工人阶级（经过共产党）领导的以工农联盟为基础的人民民主专政。</li>
+<li><strong>K27-3 胜利意义</strong>：结束了帝国主义、封建主义和官僚资本主义在中国的统治，实现了民族独立和人民解放；彻底改变了近代以后100多年中国积贫积弱、受人欺凌的悲惨命运；为实现中华民族伟大复兴创造了根本社会条件；极大改变了世界政治格局，鼓舞了世界被压迫民族和被压迫人民争取解放的斗争。</li>
+</ul>
+<p><strong>速记</strong>：原因“党的领导、马克思主义中国化、人民支持、国际援助”；经验“统一战线、武装斗争、党的建设”三大法宝，集中到一点“人民民主专政”；意义“结束三座大山、民族独立人民解放、根本社会条件、世界影响”。</p>
+<p><strong>常见设问</strong>：新民主主义革命为什么能够取得胜利？基本经验是什么？胜利有什么历史意义？</p>
+<h1 id="2832">第三部分 社会主义革命和建设时期（考点28—32）</h1>
+<h2 id="28">考点28 新中国成立的历史意义</h2>
+<ul>
+<li><strong>K28-1 成立标志</strong>：1949年10月1日中华人民共和国成立，标志着中国人民从此站起来了；彻底结束了旧中国半殖民地半封建社会的历史，彻底结束了极少数剥削者统治广大劳动人民的历史，彻底结束了旧中国一盘散沙的局面，彻底废除了列强强加给中国的不平等条约和帝国主义在中国的一切特权。</li>
+<li><strong>K28-2 伟大飞跃与历史意义</strong>：实现了中国从几千年封建专制政治向人民民主的伟大飞跃；为实现中华民族伟大复兴创造了根本社会条件；极大改变了世界政治格局，鼓舞了世界被压迫民族和被压迫人民争取解放的斗争。</li>
+<li><strong>K28-3 新生政权的巩固</strong>：进行抗美援朝战争，保家卫国；在新解放区进行土地改革，到1952年底基本完成，彻底废除封建土地所有制；进行镇压反革命运动；开展“三反”“五反”运动；统一财经、稳定物价、恢复国民经济。到1952年底国民经济全面恢复并初步发展，为社会主义改造和工业化建设创造条件。</li>
+</ul>
+<p><strong>速记</strong>：成立“1949年10月1日、中国人民站起来了”；意义“伟大飞跃、三个彻底结束、废除不平等条约、根本社会条件、世界影响”；巩固“抗美援朝、土地改革、镇反、三反五反、恢复经济”。</p>
+<p><strong>常见设问</strong>：中华人民共和国成立有什么历史意义？新中国成立初期如何巩固新生政权？</p>
+<h2 id="29">考点29 新民主主义社会的性质</h2>
+<ul>
+<li><strong>K29-1 时间范围</strong>：从1949年中华人民共和国成立到1956年社会主义改造基本完成，中国社会是新民主主义社会。</li>
+<li><strong>K29-2 社会性质</strong>：新民主主义社会是<strong>过渡性质的社会</strong>，不是独立的社会形态；它是由半殖民地半封建社会向社会主义社会过渡的必经阶段，属于社会主义体系的组成部分。</li>
+<li><strong>K29-3 经济结构</strong>：存在国营经济、合作社经济、个体经济、私人资本主义经济和国家资本主义经济五种经济成分；<strong>社会主义性质的国营经济居于领导地位</strong>，但个体经济和私人资本主义经济仍占很大比重。</li>
+<li><strong>K29-4 政治与阶级关系</strong>：政治上建立工人阶级领导的人民民主专政，实行人民代表大会制度；工人阶级、农民阶级、小资产阶级、民族资产阶级等阶级并存，人民民主统一战线继续发展。新民主主义社会的主要矛盾随着土地改革完成逐步转化为工人阶级和资产阶级、社会主义道路和资本主义道路之间的矛盾。</li>
+</ul>
+<p><strong>速记</strong>：时间“1949—1956”；性质“过渡性社会、不是独立社会形态”；经济“五种成分、国营经济领导”；政治“人民民主专政、人大制度”。</p>
+<p><strong>常见设问</strong>：为什么说新民主主义社会是过渡性社会？新民主主义社会的经济结构和阶级关系怎样？</p>
+<h2 id="30">考点30 过渡时期总路线内涵、性质、意义、历史必然性</h2>
+<ul>
+<li><strong>K30-1 提出与内涵</strong>：1953年，中共中央正式提出党在过渡时期的总路线和总任务：“从中华人民共和国成立，到社会主义改造基本完成，这是一个过渡时期。党在这个过渡时期的总路线和总任务，是要在一个相当长的时期内，逐步实现国家的社会主义工业化，并逐步实现国家对农业、对手工业和对资本主义工商业的社会主义改造。”</li>
+<li><strong>K30-2 “一化三改”</strong>：“一化”是社会主义工业化，是主体；“三改”是对农业、手工业、资本主义工商业的社会主义改造，是两翼。两者相辅相成、相互促进。</li>
+<li><strong>K30-3 性质与意义</strong>：过渡时期总路线是社会主义工业化和社会主义改造同时并举的总路线，体现了解放生产力与发展生产力、变革生产关系与发展生产力的统一；反映了中国社会发展的必然要求，为社会主义基本制度确立和社会主义工业化奠定了重要基础。</li>
+<li><strong>K30-4 历史必然性</strong>：社会主义工业化是国家独立富强的首要条件；资本主义经济力量弱小，不能成为中国工业起飞的基础；个体农业和手工业分散落后，不能满足工业化对商品粮食、工业原料、市场、资金等的需要，必须通过合作化引上社会主义道路；新中国面临帝国主义封锁禁运，国际环境促使中国选择社会主义；国营经济的领导地位和人民民主专政的国家政权提供了政治经济保证。</li>
+</ul>
+<p><strong>速记</strong>：内容“一化三改、一体两翼”；性质“工业化与改造同时并举、发展生产力与变革生产关系统一”；必然性“工业化首要条件、资本主义弱小、个体经济落后、国际环境、政治经济保证”。</p>
+<p><strong>常见设问</strong>：过渡时期总路线的内涵、性质、意义是什么？为什么说它反映了历史的必然性？</p>
+<h2 id="31">考点31 社会主义制度在中国确立的历程、标志、意义</h2>
+<ul>
+<li><strong>K31-1 确立历程</strong>：1949—1952年巩固新生政权、恢复国民经济；1953年提出过渡时期总路线，开始实施“一五”计划；对农业通过临时互助组、常年互助组、初级社到高级社逐步走向合作化；对手工业从供销合作入手逐步发展生产合作；对资本主义工商业采取和平赎买政策，通过加工订货、统购包销、经销代销等初级形式的国家资本主义，再到公私合营的高级形式；1954年第一届全国人大召开，通过《中华人民共和国宪法》。</li>
+<li><strong>K31-2 确立标志</strong>：1956年底，农业、手工业和资本主义工商业的社会主义改造基本完成，标志着<strong>社会主义基本制度在中国确立</strong>，中国进入社会主义初级阶段。改造后期存在要求过急、工作过粗、改变过快等缺点，但成就是伟大的。</li>
+<li><strong>K31-3 制度构成</strong>：以公有制为主体的社会主义经济制度；人民代表大会制度这一根本政治制度；中国共产党领导的多党合作和政治协商制度；民族区域自治制度。</li>
+<li><strong>K31-4 伟大意义</strong>：极大提高了工人阶级和广大劳动人民的积极性、创造性，为社会生产力大发展开辟广阔道路；为当代中国一切发展进步提供了根本政治保障；为社会主义先进文化发展指明前进方向；实现了中华民族有史以来最为广泛而深刻的社会变革，为中华民族伟大复兴奠定了根本政治前提和制度基础。</li>
+</ul>
+<p><strong>速记</strong>：历程“恢复经济→总路线→一五计划→三大改造→1954年宪法”；标志“1956年三大改造基本完成”；制度“公有制、人大制度、多党合作政协、民族区域自治”；意义“生产力、根本政治保障、先进文化、最广泛深刻社会变革”。</p>
+<p><strong>常见设问</strong>：社会主义制度在中国是怎样确立的？标志是什么？有什么重大意义？</p>
+<h2 id="32">考点32 建立独立的比较完整的工业体系和国民经济体系的重大意义</h2>
+<ul>
+<li><strong>K32-1 建设成就</strong>：新中国成立后，特别是“一五”计划以来，中国逐步建立起独立的、比较完整的工业体系和国民经济体系；农业基础地位得到加强；“两弹一星”等国防尖端科技取得突破；教育、医疗、文化事业得到发展；1971年恢复在联合国合法席位，1972年尼克松访华，外交打开新局面。</li>
+<li><strong>K32-2 重大意义</strong>：从根本上解决了工业化“从无到有”的问题，使中国在赢得政治独立后进一步赢得经济独立；为社会主义现代化建设奠定了牢固的物质技术基础；为改革开放和对外经济贸易往来创造了前提；增强了中国抵御外部风险、维护国家主权和安全的能力。</li>
+<li><strong>K32-3 经验与评价</strong>：社会主义建设道路经历“大跃进”、人民公社化和“文化大革命”等严重曲折，但这一时期取得的成就不容否定；必须坚持实事求是、以经济建设为中心、尊重客观经济规律、发展社会主义民主法制、坚持党的领导；这些经验、理论准备和物质技术基础为开创中国特色社会主义提供了条件。</li>
+</ul>
+<p><strong>速记</strong>：成就“独立完整工业体系、两弹一星、外交突破”；意义“从无到有、经济独立、物质技术基础、抵御风险”；评价“成就为主、曲折探索、经验宝贵”。</p>
+<p><strong>常见设问</strong>：建立独立的比较完整的工业体系和国民经济体系有什么重大意义？如何评价社会主义建设时期的探索？</p>
+<h1 id="3338">第四部分 改革开放与新时代（考点33—38）</h1>
+<h2 id="33">考点33 党的十一届三中全会的内容及历史意义</h2>
+<ul>
+<li><strong>K33-1 思想准备</strong>：粉碎“四人帮”后，“两个凡是”的错误方针阻碍纠正“文化大革命”错误；1978年5月《实践是检验真理的唯一标准》发表，引发真理标准问题大讨论，为十一届三中全会召开作了思想准备。</li>
+<li><strong>K33-2 会议内容</strong>：1978年12月18日至22日在北京召开。全会彻底否定“两个凡是”的错误方针，高度评价真理标准问题讨论；果断停止使用“以阶级斗争为纲”的口号，决定从1979年1月起把全党工作重点转移到社会主义现代化建设上来；提出改革开放的任务。</li>
+<li><strong>K33-3 历史意义</strong>：重新确立了马克思主义的思想路线、政治路线和组织路线；结束了粉碎“四人帮”后党和国家工作在徘徊中前进的局面；开启了改革开放和社会主义现代化建设新时期；实现了新中国成立以来党的历史上具有深远意义的伟大转折；邓小平理论逐步形成和发展起来。</li>
+<li><strong>K33-4 后续拨乱反正</strong>：大规模平反冤假错案、调整社会关系；1981年党的十一届六中全会通过《关于建国以来党的若干历史问题的决议》，科学评价毛泽东的历史地位和毛泽东思想的科学体系，标志着党在指导思想上拨乱反正的完成；党提出必须坚持四项基本原则。</li>
+</ul>
+<p><strong>速记</strong>：准备“真理标准讨论”；内容“否定两个凡是、停止以阶级斗争为纲、工作重点转移、改革开放”；意义“三个路线、结束徘徊、开启新时期、伟大转折”。</p>
+<p><strong>常见设问</strong>：党的十一届三中全会是在什么背景下召开的？主要内容是什么？为什么说它是新中国成立以来伟大历史转折？</p>
+<h2 id="34">考点34 改革开放全面展开与邓小平南方谈话</h2>
+<ul>
+<li><strong>K34-1 改革开放起步</strong>：农村率先突破，安徽凤阳小岗村农民实行包干到户，家庭联产承包责任制在全国推广，废除人民公社体制；城市逐步扩大企业自主权、发展多种经济形式；1980年设立深圳、珠海、汕头、厦门四个经济特区，1984年开放14个沿海港口城市，1988年设立海南经济特区。</li>
+<li><strong>K34-2 改革开放全面展开</strong>：1984年党的十二届三中全会通过《关于经济体制改革的决定》，改革重点从农村转向城市，城市经济体制改革全面展开；对外开放由经济特区扩展到沿海开放城市、沿海经济开放区并向内地推进；1982年党的十二大提出“走自己的道路，建设有中国特色的社会主义”；1987年党的十三大系统阐述社会主义初级阶段理论，提出“一个中心、两个基本点”的基本路线和“三步走”发展战略。</li>
+<li><strong>K34-3 邓小平南方谈话</strong>：1992年初，邓小平发表南方谈话，强调社会主义的本质是解放生产力、发展生产力，消灭剥削，消除两极分化，最终达到共同富裕；提出“三个有利于”标准；强调计划多一点还是市场多一点不是社会主义与资本主义的本质区别；强调发展才是硬道理。南方谈话是把改革开放和现代化建设推向新阶段的又一个解放思想、实事求是的宣言书。</li>
+<li><strong>K34-4 接续改革与理论成果</strong>：1992年党的十四大确立建立社会主义市场经济体制的改革目标；1993年十四届三中全会通过《关于建立社会主义市场经济体制若干问题的决定》，勾画基本框架；1997年党的十五大把邓小平理论确立为党的指导思想；以邓小平同志为主要代表的中国共产党人成功开创中国特色社会主义。</li>
+</ul>
+<p><strong>速记</strong>：起步“农村家庭联产承包、经济特区”；全面展开“十二届三中全会、城市改革、沿海开放、十三大”；南方谈话“社会主义本质、三个有利于、计划市场、发展硬道理”；目标“十四大社会主义市场经济、十五大邓小平理论”。</p>
+<p><strong>常见设问</strong>：改革开放是怎样起步和全面展开的？邓小平南方谈话的主要内容和意义是什么？</p>
+<h2 id="35">考点35 习近平新时代中国特色社会主义思想的历史地位</h2>
+<ul>
+<li><strong>K35-1 创立背景与过程</strong>：党的十八大以来，以习近平同志为主要代表的中国共产党人，坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合，科学回答新时代重大时代课题，创立了习近平新时代中国特色社会主义思想。</li>
+<li><strong>K35-2 重大时代课题</strong>：科学回答新时代坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义，建设什么样的社会主义现代化强国、怎样建设社会主义现代化强国，建设什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党等重大时代课题。</li>
+<li><strong>K35-3 历史地位</strong>：是当代中国马克思主义、二十一世纪马克思主义，是中华文化和中国精神的时代精华，实现了马克思主义中国化时代化新的飞跃；是全党全国人民为实现中华民族伟大复兴而奋斗的行动指南；党的十九大将其确立为党必须长期坚持的指导思想并写入党章。</li>
+<li><strong>K35-4 实践伟力</strong>：在习近平新时代中国特色社会主义思想指引下，党和国家事业取得历史性成就、发生历史性变革；新时代十年伟大变革在党史、新中国史、改革开放史、社会主义发展史上具有里程碑意义，实现中华民族伟大复兴进入了不可逆转的历史进程。</li>
+</ul>
+<p><strong>速记</strong>：创立“两个结合”；课题“中国特色社会主义、社会主义现代化强国、长期执政的马克思主义政党”；地位“当代中国马克思主义、二十一世纪马克思主义、中华文化和中国精神时代精华、新的飞跃、行动指南”。</p>
+<p><strong>常见设问</strong>：习近平新时代中国特色社会主义思想是怎样形成的？有哪些重大时代课题？历史地位是什么？</p>
+<h2 id="36">考点36 “两个确立”的基本内容</h2>
+<ul>
+<li><strong>K36-1 基本内容</strong>：党确立<strong>习近平同志党中央的核心、全党的核心地位</strong>，确立<strong>习近平新时代中国特色社会主义思想的指导地位</strong>。</li>
+<li><strong>K36-2 提出过程</strong>：党的十九届六中全会审议通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》，作出“两个确立”的重大政治论断；“两个确立”是党在新时代取得的重大政治成果，反映了全党全军全国各族人民共同心愿。</li>
+<li><strong>K36-3 决定性意义</strong>：坚强的领导核心和科学的理论指导是中国共产党战胜一切艰难险阻、不断从胜利走向胜利的根本保证；新时代十年伟大变革充分证明，“两个确立”是推动党和国家事业取得历史性成就、发生历史性变革的决定性因素；在百年变局和世纪疫情交织、外部环境复杂严峻形势下，正是因为有习近平总书记掌舵领航、有习近平新时代中国特色社会主义思想科学指引，中国才能有效应对风险挑战；“两个确立”对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义。新时代新征程必须深刻领悟“两个确立”的决定性意义，增强“四个意识”、坚定“四个自信”、做到“两个维护”。</li>
+</ul>
+<p><strong>速记</strong>：内容“习近平同志核心地位＋习近平新时代中国特色社会主义思想指导地位”；提出“十九届六中全会、第三个历史决议”；意义“共同心愿、决定性因素、掌舵领航、根本保证、两个维护”。</p>
+<p><strong>常见设问</strong>：“两个确立”的基本内容是什么？为什么说“两个确立”具有决定性意义？</p>
+<h2 id="37">考点37 “走在前列的广东实践”之粤港澳大湾区建设</h2>
+<ul>
+<li><strong>K37-1 战略提出与范围</strong>：2019年2月，中共中央、国务院印发《粤港澳大湾区发展规划纲要》，粤港澳大湾区建设上升为国家重大发展战略；范围包括香港特别行政区、澳门特别行政区和广东省广州市、深圳市、珠海市、佛山市、惠州市、东莞市、中山市、江门市、肇庆市，总面积约5.6万平方公里。</li>
+<li><strong>K37-2 战略定位</strong>：建设充满活力的<strong>世界级城市群</strong>、具有全球影响力的<strong>国际科技创新中心</strong>、“一带一路”建设的<strong>重要支撑</strong>、内地与港澳<strong>深度合作示范区</strong>、宜居宜业宜游的<strong>优质生活圈</strong>。</li>
+<li><strong>K37-3 使命任务</strong>：2023年4月，习近平在广东考察时强调，使粤港澳大湾区成为<strong>新发展格局的战略支点、高质量发展的示范地、中国式现代化的引领地</strong>。</li>
+<li><strong>K37-4 重大合作平台</strong>：横琴粤澳深度合作区、前海深港现代服务业合作区、南沙粤港澳全面合作示范区、河套深港科技创新合作区等重大平台加快建设，推动规则衔接、机制对接。</li>
+<li><strong>K37-5 互联互通与民生合作</strong>：港珠澳大桥、广深港高铁、深中通道等重大基础设施建成通车；“港车北上”“澳车北上”、跨境理财通等政策落地实施，促进人流、物流、资金流、信息流高效便捷流动，便利港澳居民在内地学习、就业、生活。</li>
+<li><strong>K37-6 广东“走在前列”与意义</strong>：2018年，习近平要求广东在构建推动经济高质量发展体制机制、建设现代化经济体系、形成全面开放新格局、营造共建共治共享社会治理格局上走在全国前列；2023年进一步要求广东在推进中国式现代化建设中走在前列。粤港澳大湾区建设有利于丰富“一国两制”实践内涵、促进香港澳门更好融入国家发展大局，有利于深化内地与港澳合作、建设国际一流湾区和世界级城市群，有利于构建新发展格局、推动高质量发展，为中国式现代化提供示范和支撑。</li>
+</ul>
+<p><strong>速记</strong>：范围“香港、澳门＋广东九市”；定位“世界级城市群、国际科创中心、一带一路重要支撑、深度合作示范区、优质生活圈”；使命“战略支点、示范地、引领地”；平台“横琴、前海、南沙、河套”；联通“港珠澳大桥、广深港高铁、深中通道、港车北上、澳车北上”；广东“四个走在全国前列→在推进中国式现代化建设中走在前列”。</p>
+<p><strong>常见设问</strong>：粤港澳大湾区建设的战略定位和使命任务是什么？有哪些重大合作平台和互联互通成果？对广东“走在前列”和“一国两制”实践有何意义？</p>
+<h2 id="38_1">考点38 《中共中央关于党的百年奋斗重大成就和历史经验的决议》</h2>
+<ul>
+<li><strong>K38-1 通过与历史定位</strong>：2021年11月，党的十九届六中全会审议通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》。这是党的历史上<strong>第三个历史决议</strong>（前两个历史决议分别于1945年、1981年通过）。</li>
+<li><strong>K38-2 主要内容</strong>：全面总结党的百年奋斗重大成就和历史经验，重点总结新时代党和国家事业取得的历史性成就、发生的历史性变革；深入分析新时代党面临的形势和风险挑战；作出“两个确立”的重大政治论断；概括“十个坚持”的历史经验；对实现第二个百年奋斗目标提出明确要求。</li>
+<li><strong>K38-3 “十个坚持”</strong>：坚持党的领导、坚持人民至上、坚持理论创新、坚持独立自主、坚持中国道路、坚持胸怀天下、坚持开拓创新、坚持敢于斗争、坚持统一战线、坚持自我革命。</li>
+<li><strong>K38-4 历史意义</strong>：决议统一了全党思想、凝聚了全社会共识、坚定了信心、鼓舞了斗志，为党的二十大胜利召开奠定了重要思想基础，为全党全国各族人民在新时代新征程上争取更大荣光提供了根本遵循；要以史为鉴、开创未来，埋头苦干、勇毅前行，为实现第二个百年奋斗目标、实现中华民族伟大复兴而奋斗。</li>
+</ul>
+<p><strong>速记</strong>：时间“2021年11月、十九届六中全会、第三个历史决议”；内容“百年成就经验、重点新时代、两个确立、十个坚持、第二个百年目标”；意义“统一思想、凝聚共识、坚定信心、鼓舞斗志、二十大思想基础”。</p>
+<p><strong>常见设问</strong>：《中共中央关于党的百年奋斗重大成就和历史经验的决议》是在什么时间、什么会议上通过的？主要内容、历史意义是什么？“十个坚持”包括哪些内容？</p>
+<h1 id="_5">附录 课后习题对应考点索引</h1>
+<p>下表列出完整版附录五37道教材“学习思考”题目与精简版考点的对应关系。精简版考点未单列的内容，可按“完整版位置”回查完整版附录五；题目原文和完整解答均保留在完整版附录五。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>教材题目</th>
+<th>精简版对应考点</th>
+<th>完整版位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-1</td>
+<td>为什么说鸦片战争是中国近代史的起点？</td>
+<td>考点01</td>
+<td>附录五 第一章第1题</td>
+</tr>
+<tr>
+<td>1-2</td>
+<td>资本-帝国主义的入侵给中国带来了什么？</td>
+<td>考点02</td>
+<td>附录五 第一章第2题</td>
+</tr>
+<tr>
+<td>1-3</td>
+<td>反对外国侵略的斗争具有什么意义？</td>
+<td>考点05</td>
+<td>附录五 第一章第3题</td>
+</tr>
+<tr>
+<td>1-4</td>
+<td>反侵略战争失败的根本原因和教训是什么？</td>
+<td>考点05</td>
+<td>附录五 第一章第4题</td>
+</tr>
+<tr>
+<td>2-1</td>
+<td>如何认识太平天国农民战争的意义和失败的原因、教训？</td>
+<td>考点07</td>
+<td>附录五 第二章第1题</td>
+</tr>
+<tr>
+<td>2-2</td>
+<td>如何认识洋务运动的性质和失败的原因、教训？</td>
+<td>考点08</td>
+<td>附录五 第二章第2题</td>
+</tr>
+<tr>
+<td>2-3</td>
+<td>如何认识戊戌维新运动的意义和失败的原因、教训？</td>
+<td>考点09</td>
+<td>附录五 第二章第3题</td>
+</tr>
+<tr>
+<td>3-1</td>
+<td>革命派在与改良派论战中是如何论述革命的必要性、正义性、进步性的？</td>
+<td>考点10</td>
+<td>附录五 第三章第1题</td>
+</tr>
+<tr>
+<td>3-2</td>
+<td>为什么说孙中山领导的辛亥革命引起了近代中国的历史性巨大变化？</td>
+<td>考点10</td>
+<td>附录五 第三章第2题</td>
+</tr>
+<tr>
+<td>3-3</td>
+<td>辛亥革命为什么会失败？它的失败说明了什么？</td>
+<td>考点10</td>
+<td>附录五 第三章第3题</td>
+</tr>
+<tr>
+<td>4-1</td>
+<td>中国的先进分子为什么和怎样选择了马克思主义？</td>
+<td>考点15</td>
+<td>附录五 第四章第1题</td>
+</tr>
+<tr>
+<td>4-2</td>
+<td>为什么说中国共产党的成立是“开天辟地的大事变”？</td>
+<td>考点14</td>
+<td>附录五 第四章第2题</td>
+</tr>
+<tr>
+<td>4-3</td>
+<td>什么是中国共产党人的初心使命？为什么必须“不忘初心、牢记使命”？</td>
+<td>考点14</td>
+<td>附录五 第四章第3题</td>
+</tr>
+<tr>
+<td>4-4</td>
+<td>中国共产党成立后，中国革命呈现了哪些新面貌？</td>
+<td>考点14、16</td>
+<td>附录五 第四章第4题</td>
+</tr>
+<tr>
+<td>5-1</td>
+<td>以毛泽东为主要代表的中国共产党人是如何探索和开辟中国革命新道路的？</td>
+<td>—</td>
+<td>附录五 第五章第1题</td>
+</tr>
+<tr>
+<td>5-2</td>
+<td>中国革命新道路“新”在哪里？</td>
+<td>—</td>
+<td>附录五 第五章第2题</td>
+</tr>
+<tr>
+<td>5-3</td>
+<td>怎样认识长征的意义？如何继承和发扬长征精神？</td>
+<td>考点18</td>
+<td>附录五 第五章第3题</td>
+</tr>
+<tr>
+<td>5-4</td>
+<td>土地革命战争时期，中国共产党是如何总结历史经验、加强党的思想理论建设的？</td>
+<td>—</td>
+<td>附录五 第五章第4题</td>
+</tr>
+<tr>
+<td>6-1</td>
+<td>为什么说中国的抗日战争是神圣的民族解放战争？</td>
+<td>考点19</td>
+<td>附录五 第六章第1题</td>
+</tr>
+<tr>
+<td>6-2</td>
+<td>为什么说中国共产党是中国人民抗日战争的中流砥柱？</td>
+<td>考点22</td>
+<td>附录五 第六章第2题</td>
+</tr>
+<tr>
+<td>6-3</td>
+<td>怎样评价国民党政府在抗日战争中执行的路线和正面战场的地位与作用？</td>
+<td>考点20</td>
+<td>附录五 第六章第3题</td>
+</tr>
+<tr>
+<td>6-4</td>
+<td>如何理解中国人民抗日战争胜利对实现中华民族伟大复兴的意义？</td>
+<td>考点23</td>
+<td>附录五 第六章第4题</td>
+</tr>
+<tr>
+<td>7-1</td>
+<td>抗日战争胜利后，国民党政府为什么会陷入全民的包围中并迅速走向崩溃？</td>
+<td>—</td>
+<td>附录五 第七章第1题</td>
+</tr>
+<tr>
+<td>7-2</td>
+<td>如何认识民主党派的历史作用？中国共产党领导的多党合作和政治协商格局是怎样形成的？</td>
+<td>—</td>
+<td>附录五 第七章第2题</td>
+</tr>
+<tr>
+<td>7-3</td>
+<td>为什么说“没有共产党，就没有新中国”？中国共产党领导中国革命取得胜利的基本经验是什么？</td>
+<td>考点27</td>
+<td>附录五 第七章第3题</td>
+</tr>
+<tr>
+<td>8-1</td>
+<td>如何理解过渡时期总路线的历史必然性？</td>
+<td>考点30</td>
+<td>附录五 第八章第1题</td>
+</tr>
+<tr>
+<td>8-2</td>
+<td>请结合当代中国发展进步的事实，谈谈你是如何认识建立社会主义制度的重大意义的。</td>
+<td>考点31</td>
+<td>附录五 第八章第2题</td>
+</tr>
+<tr>
+<td>8-3</td>
+<td>中国社会主义建设道路经历了怎样的艰辛探索？你是如何认识其中的经验教训的？</td>
+<td>考点32</td>
+<td>附录五 第八章第3题</td>
+</tr>
+<tr>
+<td>8-4</td>
+<td>请结合当前中国面临的国际局势，谈谈我国建立独立的、比较完整的工业体系和国民经济体系的重大意义。</td>
+<td>考点32</td>
+<td>附录五 第八章第4题</td>
+</tr>
+<tr>
+<td>8-5</td>
+<td>作为新时代的青年，我们应当如何弘扬社会主义革命和建设时期形成的历久弥新的时代精神？</td>
+<td>—</td>
+<td>附录五 第八章第5题</td>
+</tr>
+<tr>
+<td>9-1</td>
+<td>为什么说党的十一届三中全会是新中国成立以来的伟大历史转折？</td>
+<td>考点33</td>
+<td>附录五 第九章第1题</td>
+</tr>
+<tr>
+<td>9-2</td>
+<td>中国特色社会主义是怎样开创的？</td>
+<td>考点34</td>
+<td>附录五 第九章第2题</td>
+</tr>
+<tr>
+<td>9-3</td>
+<td>中国特色社会主义是怎样接续发展的？</td>
+<td>考点34、35</td>
+<td>附录五 第九章第3题</td>
+</tr>
+<tr>
+<td>10-1</td>
+<td>联系我国社会主要矛盾的新变化，如何正确理解中国特色社会主义进入新时代的内涵和意义？</td>
+<td>—</td>
+<td>附录五 第十章第1题</td>
+</tr>
+<tr>
+<td>10-2</td>
+<td>联系实际，谈谈党的十八大以来，党和国家事业发生了怎样的历史性变革，其意义是什么。</td>
+<td>考点35</td>
+<td>附录五 第十章第2题</td>
+</tr>
+<tr>
+<td>10-3</td>
+<td>习近平在庆祝中国共产党成立100周年大会上的讲话中指出，在中华大地上全面建成了小康社会是中华民族的伟大光荣、中国人民的伟大光荣、中国共产党的伟大光荣。联系历史和现实，谈谈全面建成小康社会的历史意义。</td>
+<td>—</td>
+<td>附录五 第十章第3题</td>
+</tr>
+<tr>
+<td>10-4</td>
+<td>党的二十大强调，“两个确立”对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义。联系历史和现实，谈谈如何理解“两个确立”的决定性意义。</td>
+<td>考点36</td>
+<td>附录五 第十章第4题</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <footer class="footer">
+    <p>依据马克思主义理论研究和建设工程重点教材《中国近现代史纲要（2023年版）》及2026—2027学年复习范围编写。</p>
+    <p>精简版按38个考点完整呈现知识要点；教材37道课后习题原文及详解见完整版附录五。</p>
+  </footer>
+</main>
+<div class="search-panel" id="searchPanel" hidden></div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部">↑</button>
+<script>
+(function () {
+  "use strict";
+
+  var sidebar = document.getElementById("sidebar");
+  var menuToggle = document.getElementById("menuToggle");
+  var sidebarClose = document.getElementById("sidebarClose");
+  var overlay = document.getElementById("overlay");
+  var progressBar = document.getElementById("progressBar");
+  var backToTop = document.getElementById("backToTop");
+  var expandAll = document.getElementById("expandAll");
+  var collapseAll = document.getElementById("collapseAll");
+  var searchInput = document.getElementById("searchInput");
+  var searchClear = document.getElementById("searchClear");
+  var searchPanel = document.getElementById("searchPanel");
+  var tocGroups = Array.prototype.slice.call(document.querySelectorAll(".toc-group"));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var searchIndex = [];
+  var answerStates = new Map();
+  var searchTimer = null;
+
+  function openMenu() {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+    document.body.classList.add("menu-open");
+  }
+  function closeMenu() {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+    document.body.classList.remove("menu-open");
+  }
+
+  if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+      if (sidebar.classList.contains("open")) closeMenu(); else openMenu();
+    });
+  }
+  if (sidebarClose) {
+    sidebarClose.addEventListener("click", closeMenu);
+  }
+  if (overlay) {
+    overlay.addEventListener("click", closeMenu);
+  }
+
+  tocLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+      var group = link.closest(".toc-group");
+      if (group) {
+        group.classList.add("open");
+      }
+      if (window.innerWidth <= 1080) {
+        closeMenu();
+      }
+    });
+  });
+
+  document.querySelectorAll(".toc-chapter").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var group = link.closest(".toc-group");
+      if (group) {
+        group.classList.toggle("open");
+      }
+    });
+  });
+
+  function updateScroll() {
+    var doc = document.documentElement;
+    var scrollTop = window.scrollY || doc.scrollTop;
+    var maxScroll = (doc.scrollHeight || document.body.scrollHeight) - window.innerHeight;
+    var ratio = maxScroll > 0 ? Math.min(1, scrollTop / maxScroll) : 0;
+    if (progressBar) {
+      progressBar.style.width = (ratio * 100).toFixed(2) + "%";
+    }
+    if (backToTop) {
+      backToTop.classList.toggle("show", scrollTop > 650);
+    }
+
+    var headings = Array.prototype.slice.call(document.querySelectorAll(".content h1[id], .content h2[id]"));
+    var current = headings[0];
+    for (var i = 0; i < headings.length; i++) {
+      if (headings[i].getBoundingClientRect().top <= 130) {
+        current = headings[i];
+      } else {
+        break;
+      }
+    }
+    if (!current) return;
+    var currentId = current.getAttribute("id");
+    var activeChapter = null;
+    tocLinks.forEach(function (link) {
+      var target = link.getAttribute("href");
+      var isActive = target === "#" + currentId;
+      link.classList.toggle("active", isActive);
+      if (isActive) {
+        var group = link.closest(".toc-group");
+        if (group) {
+          activeChapter = group;
+          group.classList.add("open");
+        }
+      }
+    });
+    tocGroups.forEach(function (group) {
+      if (group !== activeChapter && !group.contains(document.activeElement)) {
+        group.classList.remove("open");
+      }
+    });
+  }
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      window.requestAnimationFrame(function () {
+        updateScroll();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+  window.addEventListener("resize", updateScroll);
+  updateScroll();
+
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  if (expandAll) {
+    expandAll.addEventListener("click", function () {
+      document.querySelectorAll("details.answer").forEach(function (item, index) {
+        item.open = true;
+        if (index === 0 && item.id) {
+          item.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    });
+  }
+  if (collapseAll) {
+    collapseAll.addEventListener("click", function () {
+      document.querySelectorAll("details.answer").forEach(function (item) {
+        item.open = false;
+      });
+    });
+  }
+
+  function openAllForPrint() {
+    answerStates.clear();
+    document.querySelectorAll("details.answer").forEach(function (item) {
+      answerStates.set(item, item.open);
+      item.open = true;
+    });
+  }
+  function restoreAfterPrint() {
+    answerStates.forEach(function (wasOpen, item) {
+      item.open = wasOpen;
+    });
+  }
+  window.addEventListener("beforeprint", openAllForPrint);
+  window.addEventListener("afterprint", restoreAfterPrint);
+
+  function buildSearchIndex() {
+    if (searchIndex.length > 0) return;
+    var content = document.getElementById("content");
+    if (!content) return;
+    var blocks = content.querySelectorAll("h1, h2, h3, p, li, td");
+    var chapter = "";
+    var section = "";
+    var seen = new Set();
+    blocks.forEach(function (el) {
+      var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!text) return;
+      if (el.tagName === "H1") {
+        chapter = text;
+        section = "";
+      } else if (el.tagName === "H2") {
+        section = text;
+      }
+      if (text.length < 6) return;
+      if (text.length > 900) text = text.slice(0, 900);
+      var key = text.slice(0, 120);
+      if (seen.has(key)) return;
+      seen.add(key);
+      searchIndex.push({
+        el: el,
+        chapter: chapter,
+        section: section,
+        title: el.tagName === "H3" ? text : (section || chapter || text),
+        text: text,
+        lower: text.toLowerCase()
+      });
+    });
+  }
+
+  function appendHighlighted(container, text, query) {
+    var lower = text.toLowerCase();
+    var q = query.toLowerCase();
+    var start = 0;
+    var index = lower.indexOf(q, start);
+    if (index === -1) {
+      container.textContent = text;
+      return;
+    }
+    while (index !== -1 && start < text.length) {
+      if (index > start) {
+        container.appendChild(document.createTextNode(text.slice(start, index)));
+      }
+      var mark = document.createElement("mark");
+      mark.textContent = text.slice(index, index + q.length);
+      container.appendChild(mark);
+      start = index + q.length;
+      index = lower.indexOf(q, start);
+    }
+    if (start < text.length) {
+      container.appendChild(document.createTextNode(text.slice(start)));
+    }
+  }
+
+  function snippetAround(text, query) {
+    var lower = text.toLowerCase();
+    var index = lower.indexOf(query.toLowerCase());
+    if (index === -1) {
+      return text.slice(0, 96) + (text.length > 96 ? "…" : "");
+    }
+    var start = Math.max(0, index - 36);
+    var end = Math.min(text.length, index + query.length + 64);
+    return (start > 0 ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
+  }
+
+  function runSearch() {
+    var query = (searchInput.value || "").trim();
+    searchClear.classList.toggle("show", query.length > 0);
+    if (query.length < 1) {
+      searchPanel.hidden = true;
+      searchPanel.innerHTML = "";
+      return;
+    }
+    buildSearchIndex();
+    var q = query.toLowerCase();
+    var results = [];
+    searchIndex.forEach(function (item) {
+      var titleHit = item.title.toLowerCase().indexOf(q) !== -1;
+      var textHit = item.lower.indexOf(q) !== -1;
+      if (titleHit || textHit) {
+        results.push({ item: item, score: (titleHit ? 2 : 0) + (textHit ? 1 : 0) });
+      }
+    });
+    results.sort(function (a, b) { return b.score - a.score; });
+    searchPanel.innerHTML = "";
+    var status = document.createElement("div");
+    status.className = "search-status";
+    status.textContent = results.length ? "找到 " + results.length + " 条相关内容" : "没有找到相关内容";
+    searchPanel.appendChild(status);
+    results.slice(0, 24).forEach(function (entry) {
+      var item = entry.item;
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "search-result";
+      var meta = document.createElement("span");
+      meta.className = "sr-meta";
+      meta.textContent = item.chapter + (item.section && item.section !== item.title ? " · " + item.section : "");
+      var title = document.createElement("span");
+      title.className = "sr-title";
+      appendHighlighted(title, item.title, query);
+      var snippet = document.createElement("span");
+      snippet.className = "sr-snippet";
+      appendHighlighted(snippet, snippetAround(item.text, query), query);
+      button.appendChild(meta);
+      button.appendChild(title);
+      button.appendChild(snippet);
+      button.addEventListener("click", function () {
+        searchPanel.hidden = true;
+        var target = item.title === item.section || item.el.tagName === "H2" || item.el.tagName === "H3" ? item.el : item.el;
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.remove("flash");
+        void target.offsetWidth;
+        target.classList.add("flash");
+        window.setTimeout(function () { target.classList.remove("flash"); }, 1900);
+        if (window.innerWidth <= 1080) closeMenu();
+      });
+      searchPanel.appendChild(button);
+    });
+    searchPanel.hidden = false;
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(runSearch, 110);
+    });
+    searchInput.addEventListener("focus", function () {
+      if ((searchInput.value || "").trim().length > 0) runSearch();
+    });
+    searchInput.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        searchPanel.hidden = true;
+        searchInput.blur();
+      }
+      if (event.key === "Enter") {
+        var first = searchPanel.querySelector(".search-result");
+        if (first) first.click();
+      }
+    });
+  }
+  if (searchClear) {
+    searchClear.addEventListener("click", function () {
+      searchInput.value = "";
+      searchClear.classList.remove("show");
+      searchPanel.hidden = true;
+      searchInput.focus();
+    });
+  }
+  document.addEventListener("click", function (event) {
+    if (!searchPanel || searchPanel.hidden) return;
+    if (searchPanel.contains(event.target) || (searchInput && searchInput.contains(event.target)) || (searchClear && searchClear.contains(event.target))) {
+      return;
+    }
+    searchPanel.hidden = true;
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeMenu();
+  });
+})();
+
+</script>
+</body>
+</html>

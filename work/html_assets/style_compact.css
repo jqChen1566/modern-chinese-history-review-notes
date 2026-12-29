@@ -1,0 +1,26 @@
+.hero { padding: 54px clamp(28px, 6vw, 82px) 42px; }
+.hero-title { font-size: clamp(32px, 4vw, 46px); }
+.content { max-width: 1020px; margin-top: 22px; padding: 34px 46px 48px; }
+.content h1 { font-size: 26px; margin-bottom: 1em; }
+.content h2 { margin: 1.55em 0 .55em; font-size: 19px; }
+.content p { margin: .55em 0; }
+.content ul, .content ol { margin: .45em 0 .75em; }
+.content li { margin: .22em 0; }
+.content h2 + p { margin-top: .3em; }
+.content p:has(> strong:only-child) { margin-top: .7em; margin-bottom: .25em; }
+.table-wrap { margin: 10px 0 18px; }
+.table-wrap table { font-size: 13.8px; line-height: 1.58; }
+.table-wrap th, .table-wrap td { padding: 7px 10px; }
+.table-wrap tbody td:nth-child(3) { white-space: nowrap; }
+.footer { margin-top: 10px; }
+@media (max-width: 680px) {
+  .hero { padding: 50px 20px 32px; }
+  .content { margin: 12px 10px 28px; padding: 24px 18px 32px; }
+  .content h1 { font-size: 22px; }
+  .content h2 { font-size: 18px; }
+}
+@media print {
+  .content h2 { margin-top: 1.2em; font-size: 13pt; }
+  .content li { margin: .12em 0; }
+  .table-wrap table { font-size: 8.6pt; }
+}

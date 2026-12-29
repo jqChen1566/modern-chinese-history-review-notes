@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国近代史纲要复习资料（精简版）</title>
+<meta name="description" content="按2026—2027学年38个复习考点编排的精简版复习资料，考点与知识点一一对应，覆盖全部考点知识内容。">
+<style>
+{{CSS}}
+{{COMPACT_CSS}}
+</style>
+</head>
+<body>
+<div class="progress"><div id="progressBar"></div></div>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="打开目录">目录</button>
+<aside class="sidebar" id="sidebar">
+  <button class="sidebar-close" id="sidebarClose" type="button" aria-label="关闭目录">×</button>
+  <div class="brand">
+    <span class="brand-kicker">中国近现代史纲要 · 2023年版</span>
+    <a class="brand-title" href="#top">复习资料 · 精简版</a>
+    <p class="brand-sub">38个考点 · 知识点一一对应</p>
+  </div>
+  <div class="search-box">
+    <input id="searchInput" type="search" autocomplete="off" placeholder="搜索考点、知识点、关键词...">
+    <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">×</button>
+  </div>
+  <nav class="toc" id="toc" aria-label="目录">
+{{TOC}}
+  </nav>
+  <div class="sidebar-note">每个考点下设 Kxx-y 编号知识点；完整版保留教材37道课后习题及详解。</div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<main class="main" id="top">
+  <header class="hero">
+    <p class="eyebrow">高校思想政治理论课复习用书</p>
+    <h1 class="hero-title">中国近现代史纲要<br>复习资料 · 精简版</h1>
+    <p class="hero-sub">38个复习考点与知识点一一对应 · 考点知识完整覆盖</p>
+    <div class="hero-meta">
+      <span>38个考点</span>
+      <span>K编号知识点</span>
+      <span>考点总表 · 课后习题索引</span>
+    </div>
+  </header>
+  <article class="content" id="content">
+{{BODY}}
+  </article>
+  <footer class="footer">
+    <p>依据马克思主义理论研究和建设工程重点教材《中国近现代史纲要（2023年版）》及2026—2027学年复习范围编写。</p>
+    <p>精简版按38个考点完整呈现知识要点；教材37道课后习题原文及详解见完整版附录五。</p>
+  </footer>
+</main>
+<div class="search-panel" id="searchPanel" hidden></div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部">↑</button>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

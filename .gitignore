@@ -11,6 +11,13 @@ work/docx_pre_word.docx
 work/docx_preview.pdf
 work/html_stats.json
 work/verify_outputs.txt
+work/verify_compact.txt
+work/compact_master.md
+work/compact_master_body.md
+work/compact_draft.docx
+work/compact_pre_word.docx
+work/compact_docx_preview.pdf
+work/compact_html_stats.json
 __pycache__/
 *.pyc
 
