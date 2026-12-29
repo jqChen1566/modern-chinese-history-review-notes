@@ -34,17 +34,17 @@ md = (ROOT / "中国近代史纲要复习资料.md").read_text(encoding="utf-8")
 check("MD 一级章节数", count(r"(?m)^# ", md) == 18, f"title + 17 = {count(r'(?m)^# ', md)}")
 check("MD 课后习题数", count(r"(?m)^### 第\d+题 ", md) == 37, count(r"(?m)^### 第\d+题 ", md))
 check("MD 参考答案数", md.count("**参考答案**") == 37, md.count("**参考答案**"))
-check("MD 表格分隔行数", count(r"(?m)^\|---", md) == 31, count(r"(?m)^\|---", md))
+check("MD 表格分隔行数", count(r"(?m)^\|---", md) == 32, count(r"(?m)^\|---", md))
 check("MD 字数", count(r"[\u4e00-\u9fff]", md) > 50000, f"汉字 {count(r'[\u4e00-\u9fff]', md)}")
 
 # HTML
 soup = BeautifulSoup((ROOT / "中国近代史纲要复习资料.html").read_text(encoding="utf-8"), "html.parser")
 check("HTML 答案折叠块", len(soup.select("details.answer")) == 37, len(soup.select("details.answer")))
 check("HTML 答案均含参考答案", sum("参考答案" in d.get_text() for d in soup.select("details.answer")) == 37, sum("参考答案" in d.get_text() for d in soup.select("details.answer")))
-check("HTML 表格数", len(soup.select(".table-wrap table")) == 31, len(soup.select(".table-wrap table")))
+check("HTML 表格数", len(soup.select(".table-wrap table")) == 32, len(soup.select(".table-wrap table")))
 check("HTML 章节数", len(soup.select(".content h1")) == 17, len(soup.select(".content h1")))
-check("HTML 二级标题数", len(soup.select(".content h2")) == 68, len(soup.select(".content h2")))
-check("HTML 三级标题数", len(soup.select(".content h3")) == 79, len(soup.select(".content h3")))
+check("HTML 二级标题数", len(soup.select(".content h2")) == 71, len(soup.select(".content h2")))
+check("HTML 三级标题数", len(soup.select(".content h3")) == 80, len(soup.select(".content h3")))
 ids = {el["id"] for el in soup.select("[id]")}
 bad_links = [a["href"] for a in soup.select('a[href^="#"]') if a["href"][1:] not in ids]
 check("HTML 内部锚点有效", not bad_links, f"bad={bad_links[:5]}")
@@ -74,17 +74,17 @@ if current:
     groups.append(current)
 group_texts = ["".join(p.text for p in group) for group in groups]
 check("DOCX 章节数", h1 == 17, h1)
-check("DOCX 二级标题数", h2 == 68, h2)
-check("DOCX 三级标题数", h3 == 79, h3)
+check("DOCX 二级标题数", h2 == 71, h2)
+check("DOCX 三级标题数", h3 == 80, h3)
 check("DOCX 课后习题数", len(q_headings) == 37, len(q_headings))
 check("DOCX 答案块数", len(groups) == 37 and sum("参考答案" in text for text in group_texts) == 37, f"blocks={len(groups)} answers={sum('参考答案' in text for text in group_texts)}")
-check("DOCX 表格数", len(doc.tables) == 31, len(doc.tables))
+check("DOCX 表格数", len(doc.tables) == 32, len(doc.tables))
 for p in doc.paragraphs[:5]:
     pass
 with zipfile.ZipFile(docx_path) as z:
     xml = z.read("word/document.xml").decode("utf-8")
     names = z.namelist()
-check("DOCX 目录已更新", "TOC \\o" in xml and xml.count('w:val="TOC1"') == 17 and xml.count('w:val="TOC2"') == 68, f"TOC1={xml.count('w:val=\"TOC1\"')} TOC2={xml.count('w:val=\"TOC2\"')}")
+check("DOCX 目录已更新", "TOC \\o" in xml and xml.count('w:val="TOC1"') == 17 and xml.count('w:val="TOC2"') == 71, f"TOC1={xml.count('w:val=\"TOC1\"')} TOC2={xml.count('w:val=\"TOC2\"')}")
 sdt_match = re.search(r"<w:sdt>.*?</w:sdt>", xml, re.S)
 toc_heading = ""
 if sdt_match:
@@ -97,11 +97,11 @@ check("DOCX 页眉页脚存在", any("header" in n for n in names) and any("foot
 # LaTeX
 tex = (ROOT / "latex" / "main.tex").read_text(encoding="utf-8")
 check("TeX 章节数", count(r"\\section\{", tex) == 17, count(r"\\section\{", tex))
-check("TeX 二级标题数", count(r"\\subsection\{", tex) == 68, count(r"\\subsection\{", tex))
-check("TeX 三级标题数", count(r"\\subsubsection\{", tex) == 79, count(r"\\subsubsection\{", tex))
+check("TeX 二级标题数", count(r"\\subsection\{", tex) == 71, count(r"\\subsection\{", tex))
+check("TeX 三级标题数", count(r"\\subsubsection\{", tex) == 80, count(r"\\subsubsection\{", tex))
 check("TeX 课后习题数", count(r"\\subsubsection\{第\d+题", tex) == 37, count(r"\\subsubsection\{第\d+题", tex))
 check("TeX 参考答案数", tex.count("\\textbf{参考答案}") == 37, tex.count("\\textbf{参考答案}"))
-check("TeX 表格数", count(r"\\begin\{longtable\}", tex) == 31, count(r"\\begin\{longtable\}", tex))
+check("TeX 表格数", count(r"\\begin\{longtable\}", tex) == 32, count(r"\\begin\{longtable\}", tex))
 log = (ROOT / "latex" / "main.log").read_text(encoding="utf-8", errors="replace")
 check("TeX 编译无 Warning", count(r"(?m)^.*Warning.*$", log) == 0, count(r"(?m)^.*Warning.*$", log))
 check("TeX 无 Overfull", count(r"Overfull", log) == 0, count(r"Overfull", log))
@@ -110,12 +110,12 @@ check("TeX 无缺字", count(r"Missing character", log) == 0, count(r"Missing ch
 # PDF
 latex_pdf = fitz.open(ROOT / "latex" / "main.pdf")
 pdf_text = "".join(page.get_text() for page in latex_pdf)
-check("LaTeX PDF 页数", latex_pdf.page_count == 87, latex_pdf.page_count)
-check("LaTeX PDF 书签数", len(latex_pdf.get_toc()) == 85, len(latex_pdf.get_toc()))
+check("LaTeX PDF 页数", latex_pdf.page_count == 94, latex_pdf.page_count)
+check("LaTeX PDF 书签数", len(latex_pdf.get_toc()) == 88, len(latex_pdf.get_toc()))
 check("LaTeX PDF 关键内容", all(term in pdf_text for term in ["两个确立", "中国式现代化", "课后习题详解", "反侵略战争失败"]), "key terms found")
 latex_pdf.close()
 docx_pdf = fitz.open(ROOT / "work" / "docx_preview.pdf")
-check("Word 导出 PDF 页数", docx_pdf.page_count == 98, docx_pdf.page_count)
+check("Word 导出 PDF 页数", docx_pdf.page_count == 102, docx_pdf.page_count)
 docx_pdf.close()
 
 for name, ok, detail in checks:

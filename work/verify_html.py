@@ -18,7 +18,7 @@ try:
         "return {details: document.querySelectorAll('details.answer').length, groups: document.querySelectorAll('.toc-group').length, tables: document.querySelectorAll('.table-wrap').length, open: [...document.querySelectorAll('details.answer')].filter(d => d.open).length};"
     )
     print("desktop_counts", counts)
-    assert counts == {"details": 37, "groups": 17, "tables": 31, "open": 37}
+    assert counts == {"details": 37, "groups": 17, "tables": 32, "open": 37}
 
     driver.execute_script("document.getElementById('collapseAll').click();")
     assert driver.execute_script("return [...document.querySelectorAll('details.answer')].filter(d => d.open).length;") == 0
